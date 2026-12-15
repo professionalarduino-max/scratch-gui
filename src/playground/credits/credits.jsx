@@ -69,12 +69,14 @@ const Credits = () => (
                 The {APP_NAME} project is made possible by the work of many volunteers.
             </p>
         </section>
+        <section>
+            <h2>JumpBlocks</h2>
+            <p>
+                JumpBlocks is developed and maintained by <b>ABDev</b> (<a href="https://github.com/professionalarduino-max">professionalarduino-max</a>).
+            </p>
+        </section>
         {APP_NAME !== 'Dash' && (
             // Be kind and considerate. Don't remove this :)
-            <section>
-                <h2>JumpBlocks</h2>
-                <p>JumpBlocks is developed and maintained by <b>ABDev</b> (<a href="https://github.com/professionalarduino-max">professionalarduino-max</a>).</p>
-            </section>
             <section>
                 <h2>Dash</h2>
                 <p>
