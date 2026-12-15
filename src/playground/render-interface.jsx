@@ -54,6 +54,7 @@ import {loadServiceWorker} from './load-service-worker';
 import runAddons from '../addons/entry';
 import InvalidEmbed from '../components/tw-invalid-embed/invalid-embed.jsx';
 import {APP_NAME} from '../lib/brand.js';
+import {comingSoonHandler, isRussian} from '../components/jb-coming-soon/coming-soon.js';
 import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
 import * as tabStyles from 'react-tabs/style/react-tabs.css';
 import TWRenderRecoloredImage from '../lib/tw-recolor/render.jsx';
@@ -292,29 +293,78 @@ const Footer = () => (
                     </a>
                 </div>
                 <div className={styles.footerSection}>
-                    <a href="https://dashblocks.org/desktop">
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            'JumpBlocks Desktop',
+                            isRussian() ?
+                                'Отдельное приложение для ПК пока разрабатывается. Пока можно пользоваться JumpBlocks в браузере!' :
+                                'The desktop app is currently in development. You can use JumpBlocks right in your browser for now!'
+                        )(e)}
+                    >
                         {/* Do not translate */}
                         {'JumpBlocks Desktop'}
                     </a>
-                    <a href="https://dashblocks.org/packager">
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            'JumpBlocks Packager',
+                            isRussian() ?
+                                'Упаковщик проектов JumpBlocks Packager пока разрабатывается и скоро появится!' :
+                                'JumpBlocks Packager is currently in development and coming soon!'
+                        )(e)}
+                    >
                         {/* Do not translate */}
                         {'JumpBlocks Packager'}
                     </a>
-                    <a href="https://dashblocks.org/docs/embedding">
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            'JumpBlocks Unpackager',
+                            isRussian() ?
+                                'Распаковщик проектов JumpBlocks Unpackager пока разрабатывается и скоро появится!' :
+                                'JumpBlocks Unpackager is currently in development and coming soon!'
+                        )(e)}
+                    >
+                        {/* Do not translate */}
+                        {'JumpBlocks Unpackager'}
+                    </a>
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            isRussian() ? 'Встраивание' : 'Embedding'
+                        )(e)}
+                    >
                         <FormattedMessage
                             defaultMessage="Embedding"
                             description="Link in footer to embedding documentation for embedding link"
                             id="tw.footer.embed"
                         />
                     </a>
-                    <a href="https://dashblocks.org/docs/url-parameters">
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            isRussian() ? 'Параметры URL' : 'URL Parameters'
+                        )(e)}
+                    >
                         <FormattedMessage
                             defaultMessage="URL Parameters"
                             description="Link in footer to URL parameters documentation"
                             id="tw.footer.parameters"
                         />
                     </a>
-                    <a href="https://dashblocks.org/docs/">
+                    <a
+                        href="#coming-soon"
+                        // eslint-disable-next-line react/jsx-no-bind
+                        onClick={e => comingSoonHandler(
+                            isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
+                        )(e)}
+                    >
                         <FormattedMessage
                             defaultMessage="Documentation"
                             description="Link in footer to additional documentation"
@@ -1446,11 +1496,13 @@ class Interface extends React.PureComponent {
                                                             values={{
                                                                 link: (
                                                                     <a
-                                                                        href="https://dashblocks.org/docs/unshared-projects"
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
+                                                                        href="#coming-soon"
+                                                                        // eslint-disable-next-line react/jsx-no-bind
+                                                                        onClick={e => comingSoonHandler(
+                                                                            isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
+                                                                        )(e)}
                                                                     >
-                                                                        {'https://dashblocks.org/docs/unshared-projects'}
+                                                                        {'JumpBlocks Docs'}
                                                                     </a>
                                                                 )
                                                             }}

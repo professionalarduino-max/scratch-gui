@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <defs>
+    <clipPath id="bg-f">
+      <rect width="600" height="300"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bg-f)">
+    <!-- Background -->
+    <rect width="600" height="300" fill="#e84393"/>
+    <circle cx="515" cy="255" r="205" fill="#d0337f" opacity="0.65"/>
+    <circle cx="85" cy="35" r="160" fill="#f362a8" opacity="0.5"/>
+
+    <!-- Smooth tween motion arc leading smoothly into the main sparkle -->
+    <path d="M120 218 C175 152, 245 128, 344 146" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 16" opacity="0.48"/>
+
+    <!-- Ghost trail circles (tween easing) -->
+    <circle cx="140" cy="198" r="14" fill="#ffffff" opacity="0.30"/>
+    <circle cx="188" cy="162" r="21" fill="#ffffff" opacity="0.55"/>
+    <circle cx="246" cy="144" r="28" fill="#ffffff" opacity="0.88"/>
+
+    <!-- Main 4-point sparkle burst -->
+    <path d="M368 74 C368 128 386 146 440 146 C386 146 368 164 368 218 C368 164 350 146 296 146 C350 146 368 128 368 74 Z" fill="#8c1c54" opacity="0.24" transform="translate(5,7)"/>
+    <path d="M368 74 C368 128 386 146 440 146 C386 146 368 164 368 218 C368 164 350 146 296 146 C350 146 368 128 368 74 Z" fill="#ffffff"/>
+
+    <!-- Secondary crisp sparkles -->
+    <path d="M446 184 C446 205 453 212 474 212 C453 212 446 219 446 240 C446 219 439 212 418 212 C439 212 446 205 446 184 Z" fill="#ffeaa7"/>
+    <path d="M300 202 C300 215 305 220 318 220 C305 220 300 225 300 238 C300 225 295 220 282 220 C295 220 300 215 300 202 Z" fill="#a9de6b"/>
+
+    <!-- Minimal geometric particles -->
+    <circle cx="448" cy="96" r="10" fill="#ffeaa7"/>
+    <circle cx="478" cy="142" r="6" fill="#ffffff" opacity="0.85"/>
+    <circle cx="302" cy="88" r="8" fill="#a9de6b"/>
+    <circle cx="222" cy="212" r="6" fill="#ffffff" opacity="0.55"/>
+    <circle cx="390" cy="236" r="5" fill="#ffffff" opacity="0.72"/>
+  </g>
+</svg>

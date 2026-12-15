@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <defs>
+    <clipPath id="bg-c">
+      <rect width="600" height="300"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bg-c)">
+    <!-- Background -->
+    <rect width="600" height="300" fill="#1769aa"/>
+    <circle cx="530" cy="40" r="190" fill="#1b77bf" opacity="0.55"/>
+    <circle cx="70" cy="285" r="150" fill="#12558a" opacity="0.65"/>
+
+    <!-- Subtle drop shadow -->
+    <rect x="174" y="64" width="260" height="184" rx="20" fill="#0b3454" opacity="0.38"/>
+
+    <!-- Terminal window -->
+    <rect x="166" y="54" width="260" height="184" rx="20" fill="#0d2538"/>
+    <!-- Window header bar -->
+    <path d="M186 54 h220 a20 20 0 0 1 20 20 v20 h-260 v-20 a20 20 0 0 1 20 -20 z" fill="#153956"/>
+    <circle cx="196" cy="74" r="6" fill="#ff6b6b"/>
+    <circle cx="216" cy="74" r="6" fill="#ffd166"/>
+    <circle cx="236" cy="74" r="6" fill="#a9de6b"/>
+
+    <!-- Prompt >_ -->
+    <path d="M204 128 L234 150 L204 172" fill="none" stroke="#a9de6b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="248" y="164" width="44" height="12" rx="6" fill="#ffffff"/>
+
+    <!-- Minimal code/output bars -->
+    <rect x="204" y="198" width="96" height="11" rx="5.5" fill="#4fc3f7" opacity="0.9"/>
+    <rect x="312" y="198" width="54" height="11" rx="5.5" fill="#ffd166" opacity="0.9"/>
+    <rect x="312" y="138" width="76" height="11" rx="5.5" fill="#ffffff" opacity="0.22"/>
+    <rect x="312" y="160" width="52" height="11" rx="5.5" fill="#ffffff" opacity="0.16"/>
+
+    <!-- Plus badge -->
+    <circle cx="424" cy="64" r="34" fill="#0b3454" opacity="0.25"/>
+    <circle cx="420" cy="58" r="32" fill="#a9de6b"/>
+    <path d="M420 42 V74 M404 58 H436" stroke="#0d2538" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

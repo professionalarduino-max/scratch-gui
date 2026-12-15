@@ -4,6 +4,7 @@ import defaultsDeep from 'lodash.defaultsdeep';
 import makeToolboxXML from '../lib/make-toolbox-xml';
 import PropTypes from 'prop-types';
 import React from 'react';
+import {openComingSoon, isRussian} from '../components/jb-coming-soon/coming-soon.js';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
 import VMScratchBlocks from '../lib/blocks';
 import VM from 'scratch-vm';
@@ -267,7 +268,7 @@ class Blocks extends React.Component {
             }
         });
         toolboxWorkspace.registerButtonCallback('OPEN_RETURN_DOCS', () => {
-            window.open('https://dashblocks.org/docs/return', '_blank');
+            openComingSoon(isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation');
         });
 
         // Store the xml of the toolbox that is actually rendered.

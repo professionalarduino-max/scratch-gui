@@ -112,15 +112,17 @@ const WelcomeModalComponent = props => (
             <p className={styles.text}>
                 <FormattedMessage
                     // eslint-disable-next-line max-len
-                    defaultMessage="{APP_NAME} is created by ABDev, based on Dash ({damir2809DBDev}, {Den4ik12}, {scratch_craft_2Creative}, {AnonimKing24AK24}) and {otherContributors}."
+                    defaultMessage="{APP_NAME} is created by {abdev} (beta tester: {maksimPro}), based on Dash ({damir2809DBDev}, {Den4ik12}, {scratch_craft_2Creative}, {AnonimKing24AK24}) and {otherContributors}."
                     description="Text in Welcome Modal"
                     id="dash.welcomeModal.text3"
                     values={{
                         APP_NAME,
-                        damir2809DBDev: <><a href="https://scratch.mit.edu/users/damir2809">damir2809</a> (<a href="user#15">DBDev</a>)</>,
-                        Den4ik12: <><a href="https://scratch.mit.edu/users/Den4ik-12">Den4ik-12</a> (<a href="user#17">Den4ik-12</a>)</>,
-                        scratch_craft_2Creative: <><a href="https://scratch.mit.edu/users/scratch_craft_2">scratch_craft_2</a> (<a href="user#20">Creative</a>)</>,
-                        AnonimKing24AK24: <><a href="https://scratch.mit.edu/users/AnonimKing24">AnonimKing24</a> (<a href="user#81">AK24</a>)</>,
+                        abdev: <a href="user#1" target="_blank" rel="noreferrer">{'ABDev'}</a>,
+                        maksimPro: <a href="user#2" target="_blank" rel="noreferrer">{'Максим PRO'}</a>,
+                        damir2809DBDev: <><a href="https://scratch.mit.edu/users/damir2809" target="_blank" rel="noreferrer">damir2809</a> (<a href="https://dashblocks.org/user#15" target="_blank" rel="noreferrer">DBDev</a>)</>,
+                        Den4ik12: <><a href="https://scratch.mit.edu/users/Den4ik-12" target="_blank" rel="noreferrer">Den4ik-12</a> (<a href="https://dashblocks.org/user#17" target="_blank" rel="noreferrer">Den4ik-12</a>)</>,
+                        scratch_craft_2Creative: <><a href="https://scratch.mit.edu/users/scratch_craft_2" target="_blank" rel="noreferrer">scratch_craft_2</a> (<a href="https://dashblocks.org/user#20" target="_blank" rel="noreferrer">Creative</a>)</>,
+                        AnonimKing24AK24: <><a href="https://scratch.mit.edu/users/AnonimKing24" target="_blank" rel="noreferrer">AnonimKing24</a> (<a href="https://dashblocks.org/user#81" target="_blank" rel="noreferrer">AK24</a>)</>,
                         otherContributors: (
                             <a href="credits">
                                 <FormattedMessage

@@ -1,5 +1,5 @@
 name: Build Dropyscript WASM
-description: Build the compiler and decompiler for the Dash text editor
+description: Build the compiler and decompiler for the JumpBlocks text editor
 runs:
   using: composite
   steps:
@@ -27,8 +27,9 @@ runs:
         rustup toolchain install nightly stable --profile minimal
         out="$GITHUB_WORKSPACE/static/goboscript"
 
+        # --no-opt skips wasm-opt which fails validation on newer nightly Rust bulk-memory output
         RUSTUP_TOOLCHAIN=nightly RUSTFLAGS="" wasm-pack build .wasm-src/goboscript \
-          --release --target web --out-dir "$out/compiler" --out-name goboscript
+          --release --no-opt --target web --out-dir "$out/compiler" --out-name goboscript
 
         RUSTUP_TOOLCHAIN=stable wasm-pack build .wasm-src/sb2gs/crates/wasm \
-          --release --target web --out-dir "$out/decompiler" --out-name sb2gs_wasm
+          --release --no-opt --target web --out-dir "$out/decompiler" --out-name sb2gs_wasm

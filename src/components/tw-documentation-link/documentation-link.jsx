@@ -1,11 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 
-const DocumentationLink = ({slug, children}) => (
+const DocumentationLink = ({children}) => (
     <a
-        href={`https://dashblocks.org/docs/${slug}`}
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#coming-soon"
+        // eslint-disable-next-line react/jsx-no-bind
+        onClick={e => {
+            e.preventDefault();
+            openComingSoon(
+                isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
+            );
+        }}
     >
         {children}
     </a>

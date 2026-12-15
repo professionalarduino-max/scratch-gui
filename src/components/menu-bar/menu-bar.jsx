@@ -115,6 +115,7 @@ import sharedMessages from '../../lib/shared-messages';
 import SeeInsideButton from './tw-see-inside.jsx';
 import isScratchDesktop, {notScratchDesktop} from '../../lib/isScratchDesktop.js';
 import {APP_NAME} from '../../lib/brand.js';
+import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 
 const twMessages = defineMessages({
     compileError: {
@@ -981,7 +982,15 @@ class MenuBar extends React.Component {
                                             </MenuItem>
                                             <MenuItem
                                                 // eslint-disable-next-line react/jsx-no-bind
-                                                onClick={() => window.open('https://dashblocks.org/unpackager/', '_blank')}
+                                                onClick={() => {
+                                                    this.props.onRequestCloseFile();
+                                                    openComingSoon(
+                                                        'JumpBlocks Unpackager',
+                                                        isRussian() ?
+                                                            'Распаковщик проектов JumpBlocks Unpackager пока разрабатывается и скоро появится!' :
+                                                            'JumpBlocks Unpackager is currently in development and coming soon!'
+                                                    );
+                                                }}
                                             >
                                                 <FormattedMessage
                                                     defaultMessage="Unpackager"

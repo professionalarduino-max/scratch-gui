@@ -2,44 +2,29 @@ import React from 'react';
 import * as styles from './invalid-embed.css';
 import {APP_NAME} from '../../lib/brand';
 
-// Note that when this component is used, the rest of scratch-gui is not being run, so don't
-// use redux, themes, translations, etc.
-
-// We also can't be certain that the iframe sandbox will let us open up links, so make sure
-// all the links can be manually visited if necessary.
-
 const InvalidEmbed = () => (
     <div className={styles.container}>
         <h1>{`Invalid ${APP_NAME} Embed :(`}</h1>
         <p>
-            {'See '}
-            <a
-                href="https://dashblocks.org/docs/embedding"
-                target="_blank"
-                rel="noreferrer"
-            >
-                {'dashblocks.org/docs/embedding'}
-            </a>
-            {/* eslint-disable-next-line max-len */}
-            {' for more information. You need to replace the iframe src with the embed page:'}
+            {'You need to replace the iframe src with the embed page:'}
         </p>
         <p className={styles.code}>
             {'https://professionalarduino-max.github.io/embed#<project ID>'}
         </p>
         <p>
-            {'Here\'s an example of a full iframe to embed a project:'}
+            {'Here's an example of a full iframe to embed a project:'}
         </p>
         <p className={styles.code}>
-            {`<iframe src="https://professionalarduino-max.github.io/embed#1" width="482" height="412" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>`}
+            {'<iframe src="https://professionalarduino-max.github.io/embed#1" width="482" height="412" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen></iframe>'}
         </p>
         <p>
-            {'If you are seeing this page even though you aren\'t embedding anything, let us know on '}
+            {'If you are seeing this page even though you aren't embedding anything, let us know on '}
             <a
-                href="https://scratch.mit.edu/users/damir2809/#comments"
+                href="https://github.com/professionalarduino-max/scratch-gui/issues"
                 target="_blank"
                 rel="noreferrer"
             >
-                {'scratch.mit.edu/users/damir2809'}
+                {'GitHub Issues'}
             </a>
             {'.'}
         </p>

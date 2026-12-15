@@ -51,6 +51,17 @@ import customExtensionIcon from './custom/custom.svg';
 import returnIcon from './custom/return.svg';
 import legacyListsIcon from './custom/legacy-lists.svg';
 import galleryIcon from './gallery/gallery.svg';
+import consolePlusIcon from './jump/console-plus.svg';
+import consolePlusInsetIcon from './jump/console-plus-small.svg';
+import dashfxIcon from './jump/dashfx.svg';
+import dashfxInsetIcon from './jump/dashfx-small.svg';
+
+const jumpExtUrl = file => {
+    if (typeof window !== 'undefined' && window.location && window.location.hostname === 'localhost') {
+        return `${window.location.origin}/extensions/${file}`;
+    }
+    return `https://professionalarduino-max.github.io/extensions/${file}`;
+};
 import {APP_NAME} from '../../brand';
 
 export default [
@@ -402,6 +413,60 @@ export default [
         ),
         incompatibleWithScratch: true,
         tags: ['dash'],
+        featured: true
+    },
+    {
+        name: 'Console+',
+        extensionId: 'dashconsoleplusplus',
+        extensionURL: jumpExtUrl('console-plus.js'),
+        iconURL: consolePlusIcon,
+        insetIconURL: consolePlusInsetIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Advanced console blocks: input, menus, progress bars, tables, markup, gradients, and charts."
+                description="Description for the Console+ extension"
+                id="jb.extension.consolePlus.description"
+            />
+        ),
+        credits: [
+            <a
+                href="user#1"
+                target="_blank"
+                rel="noreferrer"
+                key="AbdMaster2013"
+            >
+                {'AbdMaster2013'}
+            </a>
+        ],
+        tags: ['jump'],
+        incompatibleWithScratch: true,
+        featured: true
+    },
+    {
+        name: 'DashFX Ultra',
+        extensionId: 'dashFXUltra',
+        extensionURL: jumpExtUrl('dashfx.js'),
+        iconURL: dashfxIcon,
+        insetIconURL: dashfxInsetIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Smooth tween animations, animated overlay text, particles, emitters, weather, and screen FX."
+                description="Description for the DashFX Ultra extension"
+                id="jb.extension.dashfx.description"
+            />
+        ),
+        credits: [
+            <a
+                href="user#1"
+                target="_blank"
+                rel="noreferrer"
+                key="ABDev"
+            >
+                {'ABDev'}
+            </a>
+        ],
+        tags: ['jump'],
+        incompatibleWithScratch: true,
         featured: true
     },
     {

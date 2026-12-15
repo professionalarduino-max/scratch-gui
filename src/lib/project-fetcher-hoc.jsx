@@ -49,7 +49,7 @@ const fetchProjectToken = async (projectId, reduxProjectId) => {
         return metadata.project_token;
     } catch (e) {
         log.error(e);
-        throw new Error('Cannot access project token. Project is probably unshared. See https://dashblocks.org/docs/unshared-projects');
+        throw new Error('Cannot access project token. Project is probably unshared. Make sure the project is shared on JumpBlocks.');
     }
 };
 

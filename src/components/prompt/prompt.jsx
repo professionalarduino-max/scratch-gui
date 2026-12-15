@@ -1,3 +1,4 @@
+import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 import classNames from 'classnames';
 import {defineMessages, FormattedMessage} from 'react-intl';
 import PropTypes from 'prop-types';
@@ -43,12 +44,20 @@ const messages = defineMessages({
 
 const Packager = () => (
     <a
-        href="https://dashblocks.org/packager"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="#coming-soon"
+        // eslint-disable-next-line react/jsx-no-bind
+        onClick={e => {
+            e.preventDefault();
+            openComingSoon(
+                'JumpBlocks Packager',
+                isRussian() ?
+                    'Упаковщик проектов JumpBlocks Packager пока разрабатывается и скоро появится!' :
+                    'JumpBlocks Packager is currently in development and coming soon!'
+            );
+        }}
     >
         {/* Should not be translated */}
-        {'Dash Packager'}
+        {'JumpBlocks Packager'}
     </a>
 );
 

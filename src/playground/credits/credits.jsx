@@ -72,7 +72,7 @@ const Credits = () => (
         <section>
             <h2>JumpBlocks</h2>
             <p>
-                JumpBlocks is developed and maintained by <b>ABDev</b> (<a href="https://github.com/professionalarduino-max">professionalarduino-max</a>).
+                JumpBlocks is developed and maintained by <a href="user#1"><b>ABDev</b></a> (<a href="https://github.com/professionalarduino-max" target="_blank" rel="noreferrer">GitHub</a>). Beta tester: <a href="user#2"><b>Максим PRO</b></a>.
             </p>
         </section>
         {APP_NAME !== 'Dash' && (

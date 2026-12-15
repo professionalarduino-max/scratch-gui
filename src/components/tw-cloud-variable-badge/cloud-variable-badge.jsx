@@ -1,4 +1,5 @@
 import React from 'react';
+import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import {FormattedMessage} from 'react-intl';
@@ -120,9 +121,14 @@ const CloudVariableBadge = props => {
             )}
     
             <a
-                target="_blank"
-                rel="noreferrer"
-                href="https://dashblocks.org/docs/cloud-variables"
+                href="#coming-soon"
+                // eslint-disable-next-line react/jsx-no-bind
+                onClick={e => {
+                    e.preventDefault();
+                    openComingSoon(
+                        isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
+                    );
+                }}
             >
                 <FormattedMessage
                     defaultMessage="Learn more about cloud variables."

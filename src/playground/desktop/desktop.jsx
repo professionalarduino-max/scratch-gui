@@ -3,33 +3,24 @@ import render from '../app-target';
 import AppStateHOC from '../../lib/app-state-hoc.jsx';
 import * as styles from './desktop.css';
 
-import Button from '../../components/button/button.jsx';
-
 import LazyMenuBar from '../../components/menu-bar/lazy-menu-bar.jsx';
 import {Footer} from '../render-interface.jsx';
 
 import {APP_NAME} from '../../lib/brand';
+import {isRussian} from '../../components/jb-coming-soon/coming-soon.js';
 import {applyGuiColors} from '../../lib/themes/guiHelpers';
 import {detectTheme} from '../../lib/themes/themePersistance';
 
-import screenshotLight from './screenshot-light.png';
-import screenshotDark from './screenshot-dark.png';
-
-const RELEASE_VERSION = '1.3.2';
-const BUILD_VERSION = '7.3.0';
-const VERSION_IN_FILENAME = '1.3.2';
-const RELEASES_DOWNLOAD_URL = `https://github.com/DashBlocks/dash-desktop/releases/download/v${RELEASE_VERSION}`;
-
-/* eslint-disable react/jsx-no-literals, react/jsx-no-bind, react/no-unescaped-entities */
+/* eslint-disable react/jsx-no-literals */
 
 const theme = detectTheme();
 applyGuiColors(theme);
 
 const Desktop = () => {
-    const openFile = file => {
-        window.open(`${RELEASES_DOWNLOAD_URL}/${file}`, '_blank', 'noreferrer');
-    };
-    
+    const ru = isRussian();
+    const root = (typeof process !== 'undefined' && process.env && process.env.ROOT) ? process.env.ROOT : './';
+    document.title = `${APP_NAME} Desktop`;
+
     return (
         <main className={styles.main}>
             <LazyMenuBar />
@@ -38,168 +29,64 @@ const Desktop = () => {
                     {APP_NAME} Desktop
                 </h1>
             </header>
-            <section>
-                <p>{APP_NAME} as a desktop app.</p>
+            <section style={{textAlign: 'center', maxWidth: '560px', margin: '40px auto', padding: '0 16px'}}>
                 <img
-                    className={styles.screenshot}
-                    loading="lazy"
-                    src={theme.isDark() ? screenshotDark : screenshotLight}
+                    src={`${root}images/emojis/jump.png`}
+                    alt={APP_NAME}
+                    draggable={false}
+                    style={{width: '92px', height: '92px', objectFit: 'contain', marginBottom: '16px'}}
                 />
-            </section>
-            <section>
-                <h2>Install {APP_NAME} Desktop (release v{RELEASE_VERSION} = web v{BUILD_VERSION}):</h2>
-            </section>
-            <section>
-                <h2>Windows 10 and later</h2>
-                If a Windows SmartScreen alert appears, click "More info" then "Run anyways".
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Setup-${VERSION_IN_FILENAME}-x64.exe`)}
-                    >
-                        Download installer (64-bit, recommended)
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Setup-${VERSION_IN_FILENAME}-ia32.exe`)}
-                    >
-                        32-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Setup-${VERSION_IN_FILENAME}-arm64.exe`)}
-                    >
-                        ARM 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash.Portable.${VERSION_IN_FILENAME}.x64.exe`)}
-                    >
-                        Download portable (64-bit)
-                    </Button>
+                <div style={{marginBottom: '12px'}}>
+                    <span style={{
+                        display: 'inline-block',
+                        padding: '5px 14px',
+                        borderRadius: '999px',
+                        background: '#e9f6dc',
+                        color: '#265c34',
+                        border: '1.5px solid #a9de6b',
+                        fontSize: '13px',
+                        fontWeight: 700
+                    }}>
+                        {ru ? 'В разработке' : 'In development'}
+                    </span>
                 </div>
-            </section>
-            <section>
-                <h2>Windows 7, 8, and 8.1</h2>
-                {/* eslint-disable-next-line max-len */}
-                These versions of the app have the same features but are slower and less secure. Support will be removed at an unknown time in the future. If a Windows SmartScreen alert appears, click "More info" then "Run anyways".
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Legacy-Setup-${VERSION_IN_FILENAME}-x64.exe`)}
+                <h2>
+                    {ru ?
+                        `${APP_NAME} Desktop пока разрабатывается` :
+                        `${APP_NAME} Desktop is in development`}
+                </h2>
+                <p style={{lineHeight: 1.6, opacity: 0.85}}>
+                    {ru ?
+                        `Отдельное приложение для ПК скоро появится. А пока ты можешь пользоваться ${APP_NAME} прямо в браузере — или установить сайт как приложение (PWA) через меню браузера.` :
+                        `The desktop app is not ready yet and will arrive soon. For now, you can use ${APP_NAME} right in your browser or install it as a PWA from your browser menu.`}
+                </p>
+                <div style={{display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '24px'}}>
+                    <a
+                        href={`${root}editor`}
+                        style={{
+                            padding: '10px 22px',
+                            borderRadius: '10px',
+                            background: '#357e46',
+                            color: '#ffffff',
+                            fontWeight: 700,
+                            textDecoration: 'none'
+                        }}
                     >
-                        Download legacy installer (64-bit, recommended)
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Legacy-Setup-${VERSION_IN_FILENAME}-ia32.exe`)}
+                        {ru ? 'Открыть редактор' : 'Open Editor'}
+                    </a>
+                    <a
+                        href={root}
+                        style={{
+                            padding: '10px 22px',
+                            borderRadius: '10px',
+                            border: '2px solid #357e46',
+                            color: '#357e46',
+                            fontWeight: 700,
+                            textDecoration: 'none'
+                        }}
                     >
-                        32-bit
-                    </Button>
-                </div>
-            </section>
-            <section>
-                <h2>macOS 12 and later</h2>
-                {/* eslint-disable-next-line max-len */}
-                Open the .DMG, then drag {APP_NAME} into Applications. If it tells you that {APP_NAME} already exists, choose "Replace".
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Setup-${VERSION_IN_FILENAME}.dmg`)}
-                    >
-                        Download for macOS 12 and later
-                    </Button>
-                </div>
-            </section>
-            <section>
-                <h2>macOS 10.13 - 11</h2>
-                {/* eslint-disable-next-line max-len */}
-                These versions of the app have the same features but are slower and less secure. Support will be removed at an unknown time in the future. Open the .DMG, then drag {APP_NAME} into Applications. If it tells you that {APP_NAME} already exists, choose "Replace".
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Legacy-11-Setup-${VERSION_IN_FILENAME}.dmg`)}
-                    >
-                        macOS 11
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Legacy-10.15-Setup-${VERSION_IN_FILENAME}.dmg`)}
-                    >
-                        macOS 10.15
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-Legacy-10.13-10.14-Setup-${VERSION_IN_FILENAME}.dmg`)}
-                    >
-                        macOS 10.13 - 10.14
-                    </Button>
-                </div>
-            </section>
-            <section>
-                <h2>Linux</h2>
-                <h3>Debian, Ubuntu, and Linux Mint</h3>
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-amd64-${VERSION_IN_FILENAME}.deb`)}
-                    >
-                        x86 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-arm64-${VERSION_IN_FILENAME}.deb`)}
-                    >
-                        ARM 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-armv7l-${VERSION_IN_FILENAME}.deb`)}
-                    >
-                        ARMv7l
-                    </Button>
-                </div>
-                <h3>AppImage</h3>
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-x86_64-${VERSION_IN_FILENAME}.AppImage`)}
-                    >
-                        x86 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-arm64-${VERSION_IN_FILENAME}.AppImage`)}
-                    >
-                        ARM 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-armv7l-${VERSION_IN_FILENAME}.AppImage`)}
-                    >
-                        ARMv7l
-                    </Button>
-                </div>
-                <h3>tar.gz</h3>
-                <div className={styles.downloadList}>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-x64-${VERSION_IN_FILENAME}.tar.gz`)}
-                    >
-                        x86 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-arm64-${VERSION_IN_FILENAME}.tar.gz`)}
-                    >
-                        ARM 64-bit
-                    </Button>
-                    <Button
-                        className={styles.downloadButton}
-                        onClick={() => openFile(`Dash-linux-armv7l-${VERSION_IN_FILENAME}.tar.gz`)}
-                    >
-                        ARMv7l
-                    </Button>
+                        {ru ? 'На главную' : 'Back to Home'}
+                    </a>
                 </div>
             </section>
             <Footer />

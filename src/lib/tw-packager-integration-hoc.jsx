@@ -3,9 +3,9 @@ import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import log from './log';
 import {getIsShowingProject} from '../reducers/project-state';
+import {openComingSoon, isRussian} from '../components/jb-coming-soon/coming-soon.js';
 
-const PACKAGER_URL = 'https://dashblocks.org/packager';
-const PACKAGER_ORIGIN = 'https://dashblocks.org';
+const PACKAGER_ORIGIN = 'https://professionalarduino-max.github.io';
 
 const PackagerIntegrationHOC = function (WrappedComponent) {
     class PackagerIntegrationComponent extends React.Component {
@@ -22,7 +22,12 @@ const PackagerIntegrationHOC = function (WrappedComponent) {
         }
         handleClickPackager () {
             if (this.props.canOpenPackager) {
-                window.open(`${PACKAGER_URL}/?import_from=${location.origin}`);
+                openComingSoon(
+                    'JumpBlocks Packager',
+                    isRussian() ?
+                        'Упаковщик проектов JumpBlocks Packager пока разрабатывается и скоро появится!' :
+                        'JumpBlocks Packager is currently in development and coming soon!'
+                );
             }
         }
         handleMessage (e) {
