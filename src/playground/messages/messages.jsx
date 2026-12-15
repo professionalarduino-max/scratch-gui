@@ -124,7 +124,7 @@ const Messages = props => {
                 <>
                     {/* TODO: Icon */}
                     <FormattedMessage
-                        defaultMessage="Welcome to Dash! Get started by {creatingProject} and {exploringOthers}"
+                        defaultMessage="Welcome to JumpBlocks! Get started by {creatingProject} and {exploringOthers}"
                         description="Displayed when user joins to Dash"
                         id="dash.messages.joined"
                         values={{
@@ -263,7 +263,7 @@ const Messages = props => {
                         />
                         <FormattedMessage
                             // eslint-disable-next-line max-len
-                            defaultMessage="Thank you for your support, you are now Dash Supporter! Now you have exclusive benefits, read {donationPage} to learn more about this role"
+                            defaultMessage="Thank you for your support, you are now Jump Supporter! Now you have exclusive benefits, read {donationPage} to learn more about this role"
                             description="Displayed when user got demoted to Dasher role"
                             id="dash.messages.promotedDashSupporter"
                             values={{
@@ -282,7 +282,7 @@ const Messages = props => {
                         />
                         <FormattedMessage
                             // eslint-disable-next-line max-len
-                            defaultMessage="Congrats! You are now Dasher, now you can {setDescription} in your profile and upload projects with custom extensions"
+                            defaultMessage="Congrats! You are now Jumper, now you can {setDescription} in your profile and upload projects with custom extensions"
                             description="Displayed when user got promoted to Dasher+ role"
                             id="dash.messages.promotedDasherPlus"
                             values={{
@@ -295,6 +295,21 @@ const Messages = props => {
                         />
                     </>
                 );
+            } else if (message.role === 'dt-moderator' || message.role === 'dashteam') {
+                return (
+                    <>
+                        <img
+                            className={styles.messageIcon}
+                            src={promotedIcon}
+                            draggable={false}
+                        />
+                        <span>
+                            {message.role === 'dashteam' ?
+                                'Congrats! You are now Jump Team: Developer (Admin)!' :
+                                'Congrats! You are now Jump Team: Moderator!'}
+                        </span>
+                    </>
+                );
             } else if (message.role === 'dasher') {
                 return (
                     <>
@@ -304,7 +319,7 @@ const Messages = props => {
                             draggable={false}
                         />
                         <FormattedMessage
-                            defaultMessage="You got demoted to New Dasher role"
+                            defaultMessage="You got demoted to New Jumper role"
                             description="Displayed when user got demoted to Dasher role"
                             id="dash.messages.demotedDasher"
                         />
@@ -313,6 +328,20 @@ const Messages = props => {
             }
             break;
         }
+        case 'admin-message':
+            return (
+                <>
+                    <img
+                        className={styles.messageIcon}
+                        src={featuredIcon}
+                        draggable={false}
+                    />
+                    <span>
+                        <b>{'JumpBlocks Team'}{message.from?.username ? ` (${message.from.username})` : ''}{': '}</b>
+                        {message.content || ''}
+                    </span>
+                </>
+            );
         case 'new-follower': {
             return (
                 <>
@@ -481,7 +510,7 @@ const Messages = props => {
                                                     <FramedAvatar
                                                         avatarClassName={commentStyles.avatar}
                                                         avatarSrc={
-                                                            `https://api.dashblocks.org/users/avatars/${
+                                                            `https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${
                                                                 message.comment.author.avatarId}`
                                                         }
                                                         className={commentStyles.avatarContainer}

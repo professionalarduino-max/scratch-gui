@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html>
-  <!-- 100% privacy-first analytics -->
-  <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google" value="notranslate">
     <meta name="description" content="<%= htmlWebpackPlugin.options.APP_NAME %> is based on Scratch, TurboWarp and other mods that adds more blocks, extensions, colors, compiles projects to JavaScript to make them run really fast and other features." />
     <title><%= htmlWebpackPlugin.options.title %></title>
+    <link rel="icon" href="<%= htmlWebpackPlugin.options.root %>favicon.ico">
     <link rel="apple-touch-icon" href="<%= htmlWebpackPlugin.options.root %>images/apple-touch-icon.png">
     <% if (htmlWebpackPlugin.options.root === "/" || htmlWebpackPlugin.options.root === "") { %>
       <link rel="manifest" href="<%= htmlWebpackPlugin.options.root %>manifest.webmanifest">
@@ -82,7 +81,7 @@
       <div class="splash-screen">
         <div>
           <h1><%= htmlWebpackPlugin.options.APP_NAME %> requires JavaScript</h1>
-          <p>Consider using <a href="https://dashblocks.org/desktop">Dash Desktop</a> if you are afraid of remote JavaScript.</p>
+          <p>Please enable JavaScript to use JumpBlocks.</p>
         </div>
       </div>
     </noscript>
@@ -90,7 +89,7 @@
     <div class="splash-screen spash-waiting-for-js" hidden>
       <div class="splash-spinner"></div>
 
-      <div class="splash-error-title" hidden>Something went wrong. <a href="https://scratch.mit.edu/users/damir2809/#comments" target="_blank" rel="noreferrer">Please report</a> with the information below.</div>
+      <div class="splash-error-title" hidden>Something went wrong. <a href="https://github.com/professionalarduino-max/scratch-gui/issues" target="_blank" rel="noreferrer">Please report</a> with the information below.</div>
       <div class="splash-errors" hidden></div>
       <button class="splash-reset" hidden>Click here to reset caches (can fix some errors)</button>
     </div>
@@ -100,10 +99,10 @@
         'use strict';
 
         var theme = '';
-        var accent = '#ff884c';
+        var accent = '#357e46';
 
         try {
-          var themeSetting = localStorage.getItem('tw:theme');
+          var themeSetting = localStorage.getItem('jb:theme');
         } catch (e) {
           // ignore
         }
@@ -114,8 +113,8 @@
         } else if (themeSetting) {
           try {
             var parsed = JSON.parse(themeSetting);
-            if (parsed.accent === 'green') {
-              accent = 'rgb(119, 216, 50)';
+            if (parsed.accent === 'orange') {
+              accent = '#ff884c';
             } else if (parsed.accent === 'red' || parsed.accent === 'rainbow') {
               accent = '#ff4c4c';
             } else if (parsed.accent === 'purple') {
@@ -187,7 +186,7 @@
           console.log(
             '%cSTOP NOW! %cDo NOT paste anything here that others sent you! ' +
             '%cThey can use this to do many bad things such as uploading inappropriate projects under YOUR name ' +
-            'or even just stealing/deleting YOUR account. Dash Team is not responsible for anything of this.',
+            'or even just stealing/deleting YOUR account. JumpBlocks Team is not responsible for anything of this.',
             'color: red; font-size: 3rem; font-weight: bold; -webkit-text-stroke: 0.1rem black;',
             'color: black; background-color: cyan; font-size: 2rem; font-weight: 800;',
             'color: white; background-color: red; font-size: 1rem; font-weight: 800;',

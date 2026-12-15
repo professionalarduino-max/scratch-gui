@@ -8,6 +8,8 @@ import reactStringReplace from 'react-string-replace';
 import dashyEmoji from '../../static/images/emojis/dashy.png';
 import fireEmoji from '../../static/images/emojis/fire.png';
 import dEmoji from '../../static/images/emojis/d.png';
+import jEmoji from '../../static/images/emojis/j.png';
+import jumpEmoji from '../../static/images/emojis/jump.png';
 
 const Emoji = ({code}) => {
     const [missing, setMissing] = useState(false);
@@ -21,7 +23,7 @@ const Emoji = ({code}) => {
             src={
                 code === 'dashy' ? dashyEmoji : (
                     code === 'fire' ? fireEmoji : (
-                        code === 'd' ? dEmoji : 'e'
+                        code === 'd' ? dEmoji : (code === 'j' ? jEmoji : (code === 'jump' ? jumpEmoji : 'e'))
                     )
                 )
             }
@@ -68,7 +70,7 @@ const decorate = (text, isDashProject) => {
 
     // Make :emojis: appear
     let emojiIndex = 0;
-    return reactStringReplace(text, /:(dashy|fire|d):/g, code => (
+    return reactStringReplace(text, /:(dashy|fire|d|j|jump):/g, code => (
         <Emoji
             code={code}
             key={`emoji-${code}-${emojiIndex++}`}

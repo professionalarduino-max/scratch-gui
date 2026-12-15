@@ -25,6 +25,7 @@ const manuallyTrustExtension = url => {
  * @returns {boolean} True if the extension can is trusted
  */
 const isTrustedUrl = url => (
+    url.toLowerCase().startsWith('https://professionalarduino-max.github.io') ||
     url.toLowerCase().startsWith('https://dashblocks.github.io') ||
     url.toLowerCase().startsWith('https://dashblocks.org') ||
     url.toLowerCase().startsWith('https://github.com/dashblocks') ||
@@ -70,6 +71,7 @@ const isAlwaysTrustedForFetching = parsed => (
     isTrustedUrl(parsed.href) ||
 
     // Any Dash service
+    parsed.origin === 'https://professionalarduino-max.github.io' ||
     parsed.origin === 'https://dashblocks.github.io' ||
     parsed.origin === 'https://dashblocks.org' ||
 

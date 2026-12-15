@@ -31,7 +31,7 @@ AccountNav.propTypes = {
 const mapStateToProps = state => ({
     avatarSrc: state.scratchGui.dash.session &&
                     state.scratchGui.dash.session.profile && state.scratchGui.dash.session.profile.avatarId ?
-        `https://api.dashblocks.org/users/avatars/${state.scratchGui.dash.session.profile.avatarId}` : '',
+        `https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${state.scratchGui.dash.session.profile.avatarId}` : '',
     frameId: state.scratchGui.dash.session &&
                     state.scratchGui.dash.session.profile && state.scratchGui.dash.session.profile.avatarFrame ?
         state.scratchGui.dash.session.profile.avatarFrame : '',

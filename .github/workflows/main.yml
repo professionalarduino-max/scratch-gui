@@ -1,4 +1,4 @@
-name: Publish
+name: Publish JumpBlocks (scratch-gui)
 
 on:
   workflow_dispatch:
@@ -8,6 +8,20 @@ on:
         required: true
         type: boolean
         default: false
+      root_path:
+        description: 'Public ROOT path (trailing slash)'
+        required: false
+        type: string
+        default: '/scratch-gui/'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-scratch-gui"
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -20,7 +34,7 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
-      
+
       - name: Install Dependencies
         run: npm ci --legacy-peer-deps
 
@@ -35,19 +49,23 @@ jobs:
       - name: Build Dropyscript WASM
         uses: ./.github/actions/build-goboscript
 
-      - name: Build Scratch
-        run: npm run build
-      
+      - name: Build JumpBlocks
+        env:
+          ROOT: ${{ inputs.root_path || '/scratch-gui/' }}
+        run: |
+          npm run build
+          touch build/.nojekyll
+
       - name: Upload the pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./build
-  
+
   deploy:
     needs: build
-    permissions:
-      pages: write
-      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Publish Pages

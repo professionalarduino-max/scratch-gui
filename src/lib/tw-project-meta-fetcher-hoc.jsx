@@ -121,7 +121,7 @@ const TWProjectMetaFetcherHOC = function (WrappedComponent) {
                         }
                         const authorName = data.author.username;
                         const authorId = data.author.id;
-                        const authorThumbnail = `https://api.dashblocks.org/users/avatars/${data.author.profile.avatarId}`;
+                        const authorThumbnail = `https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${data.author.profile.avatarId}`;
                         const authorFrameId = data.author.profile.avatarFrame;
                         this.props.onSetAuthor(authorName, authorId, authorThumbnail, authorFrameId);
                         const description = data.description || '';

@@ -44,27 +44,27 @@ const relativeTimeSupported = () => typeof Intl !== 'undefined' && typeof Intl.R
 const messages = defineMessages({
     // New Dasher is "Dasher" and Dasher is "Dasher+" is backend
     dasherRole: {
-        defaultMessage: 'New Dasher',
+        defaultMessage: 'New Jumper',
         description: '"Dasher" role name',
         id: 'dash.user.role.dasher'
     },
     dasherPlusRole: {
-        defaultMessage: 'Dasher',
+        defaultMessage: 'Jumper',
         description: '"Dasher+" role name',
         id: 'dash.user.role.dasherPlus'
     },
     dashSupporterRole: {
-        defaultMessage: 'Dash Supporter',
+        defaultMessage: 'Jump Supporter',
         description: '"Dash Supporter" role name',
         id: 'dash.user.role.dashSupporter'
     },
     dashTeamModeratorRole: {
-        defaultMessage: 'DT: Moderator',
+        defaultMessage: 'JT: Moderator',
         description: '"Dash Team: Moderator" role name',
         id: 'dash.user.role.dashTeamModerator'
     },
     dashTeamDeveloperRole: {
-        defaultMessage: 'DT: Developer',
+        defaultMessage: 'JT: Developer',
         description: '"Dash Team: Developer" role name',
         id: 'dash.user.role.dashTeamDeveloper'
     },
@@ -86,7 +86,7 @@ const messages = defineMessages({
     descriptionInputPlaceholderForDasher: {
         id: 'dash.user.description.inputPlaceholderForDasher',
         description: 'Placeholder for notifying that descriptions are only available for Dasher+ role and higher',
-        defaultMessage: 'Descriptions are available only for Dasher role and higher. Come back later!'
+        defaultMessage: 'Descriptions are available only for Jumper role and higher. Come back later!'
     }
 });
 
@@ -244,7 +244,7 @@ const User = props => {
         setAvatarBackground(null);
         if (userData?.profile?.avatarId) {
             avgGradientByImgSections(
-                `https://api.dashblocks.org/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`,
+                `https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`,
                 5,
                 2
             ).then(result => {
@@ -729,7 +729,7 @@ const User = props => {
                                 />
                                 <FramedAvatar
                                     // eslint-disable-next-line max-len
-                                    avatarSrc={`https://api.dashblocks.org/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`}
+                                    avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`}
                                     avatarClassName={styles.avatar}
                                     className={styles.avatarContainer}
                                     frameId={userData.profile.avatarFrame}
@@ -775,7 +775,7 @@ const User = props => {
                                         <Appearance
                                             key={userData.id}
                                             avatarBackground={avatarBackground}
-                                            avatarSrc={`https://api.dashblocks.org/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`}
+                                            avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`}
                                             canSave={['dash-supporter', 'dt-moderator', 'dashteam'].includes(session.role)}
                                             user={userData}
                                             onClose={() => setAppearanceOpen(false)}
@@ -1022,7 +1022,7 @@ const User = props => {
                                         >
                                             <img
                                                 draggable={false}
-                                                src={`https://api.dashblocks.org/projects/thumbnails/${userData.profile.recommendedProject.thumbnailId || 1}`}
+                                                src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${userData.profile.recommendedProject.thumbnailId || 1}`}
                                                 alt={userData.profile.recommendedProject.id}
                                             />
                                             <h4>{userData.profile.recommendedProject.name || 'Unknown'}</h4>
@@ -1152,7 +1152,7 @@ const User = props => {
                                         <div className={styles.thumbWrapper}>
                                             <img
                                                 draggable={false}
-                                                src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                                src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                                 alt={project.id}
                                             />
                                         </div>
@@ -1222,7 +1222,7 @@ const User = props => {
                                         <div className={styles.studioThumbWrapper}>
                                             <img
                                                 draggable={false}
-                                                src={`https://api.dashblocks.org/studios/thumbnails/${studio.thumbnailId || 1}`}
+                                                src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${studio.thumbnailId || 1}`}
                                                 alt={studio.id}
                                             />
                                         </div>
@@ -1286,7 +1286,7 @@ const User = props => {
                                         onClick={() => window.open(`./user#${follower.id}`, '_blank')}
                                     >
                                         <FramedAvatar
-                                            avatarSrc={`https://api.dashblocks.org/users/avatars/${follower.profile.avatarId}`}
+                                            avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${follower.profile.avatarId}`}
                                             avatarClassName={styles.followAvatar}
                                             className={styles.followAvatarContainer}
                                             frameId={follower.profile.avatarFrame}
@@ -1339,7 +1339,7 @@ const User = props => {
                                         onClick={() => window.open(`./user#${followed.id}`, '_blank')}
                                     >
                                         <FramedAvatar
-                                            avatarSrc={`https://api.dashblocks.org/users/avatars/${followed.profile.avatarId}`}
+                                            avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${followed.profile.avatarId}`}
                                             avatarClassName={styles.followAvatar}
                                             className={styles.followAvatarContainer}
                                             frameId={followed.profile.avatarFrame}

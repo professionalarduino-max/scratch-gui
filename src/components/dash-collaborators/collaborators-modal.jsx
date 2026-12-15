@@ -203,7 +203,7 @@ class CollaboratorsModal extends React.Component {
                                         key={member.id}
                                     >
                                         <FramedAvatar
-                                            avatarSrc={`https://api.dashblocks.org/users/avatars/${member.profile.avatarId}`}
+                                            avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${member.profile.avatarId}`}
                                             avatarClassName={styles.thumbnail}
                                             className={styles.avatar}
                                             frameId={member.profile.avatarFrame}

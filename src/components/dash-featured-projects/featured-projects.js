@@ -288,6 +288,7 @@ FeaturedProjects.prototype.loadNextPage = function () {
     var url = FeaturedProjects.FEATURED_API
         .replace('$offset', '' + this.offset);
     xhr.open('GET', url);
+    xhr.setRequestHeader('apikey', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlnZ2tibm1ncGVrcGlkYnZwa2ZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNDA0NTksImV4cCI6MjExMjkxNjQ1OX0.4jwEpVhc0eGj8rdCXRg7gjNN3vPBH-mVY8iWebFWHy4');
     xhr.send();
 };
 
@@ -295,15 +296,15 @@ FeaturedProjects.prototype.onselect = function (id, el) { };
 FeaturedProjects.prototype.onpageload = function () { };
 FeaturedProjects.prototype.onend = function () { };
 
-FeaturedProjects.FEATURED_API = 'https://api.dashblocks.org/featured-projects/?offset=$offset';
+FeaturedProjects.FEATURED_API = 'https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/featured-projects/?offset=$offset';
 
 // The URL to download thumbnails from.
 // $id is replaced with the project's ID.
-FeaturedProjects.THUMBNAIL_SRC = 'https://api.dashblocks.org/projects/thumbnails/$id';
+FeaturedProjects.THUMBNAIL_SRC = 'https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/$id';
 
 // The URL for project pages.
 // $id is replaced with the project ID.
-FeaturedProjects.PROJECT_PAGE = 'https://dashblocks.org/#$id';
+FeaturedProjects.PROJECT_PAGE = 'https://professionalarduino-max.github.io/#$id';
 
 // The amount of "placeholders" to insert before the next page loads.
 FeaturedProjects.PLACEHOLDER_COUNT = 9;

@@ -24,7 +24,7 @@ const InvalidEmbed = () => (
             {' for more information. You need to replace the iframe src with the embed page:'}
         </p>
         <p className={styles.code}>
-            {'https://dashblocks.org/embed#<project ID>'}
+            {'https://professionalarduino-max.github.io/embed#<project ID>'}
         </p>
         <p>
             {'Here\'s an example of a full iframe to embed a project:'}

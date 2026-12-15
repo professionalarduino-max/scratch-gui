@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {FormattedMessage, defineMessages, injectIntl, intlShape} from 'react-intl';
-import HCaptcha from '@hcaptcha/react-hcaptcha';
 import AppStateHOC from '../../lib/app-state-hoc.jsx';
 import getSession from '../../lib/dash-api.js';
 import render from '../app-target';
@@ -50,17 +49,16 @@ class Login extends React.Component {
             verificationCode: '',
             captchaToken: '',
             requiresVerification: false,
-            waiting: true,
+            waiting: false,
             error: null
         };
-        this.captchaRef = React.createRef();
-    }
+            }
 
     componentDidMount () {
         document.title = `${this.props.intl.formatMessage(messages.title)} - ${APP_NAME}`;
 
         if (this.props.session && this.props.session.username) {
-            window.location.href = '/';
+            window.location.href = './';
         }
     }
 
@@ -86,11 +84,10 @@ class Login extends React.Component {
                         this.props.intl.formatMessage(messages.failedToLogIn)
                 );
             }
-            window.location.href = '/';
+            window.location.href = './';
         } catch (error) {
             this.setState({error: error.message});
-            this.captchaRef.current.resetCaptcha();
-        } finally {
+                    } finally {
             this.setState({waiting: false});
         }
     }
@@ -147,7 +144,7 @@ class Login extends React.Component {
                                 >
                                     <label htmlFor="userId">
                                         <FormattedMessage
-                                            defaultMessage="Target (user ID or username)"
+                                            defaultMessage="Username, email, or user ID"
                                             description="Label for login target input"
                                             id="dash.login.target"
                                         />
@@ -174,14 +171,7 @@ class Login extends React.Component {
                                         value={this.state.password}
                                         onChange={this.handleChange}
                                     />
-
-                                    <HCaptcha
-                                        ref={this.captchaRef}
-                                        sitekey="71b6ee4a-c34c-4340-9a52-9e5a648e1348"
-                                        // eslint-disable-next-line react/jsx-no-bind
-                                        onVerify={token => this.setState({waiting: false, captchaToken: token})}
-                                    />
-                                </form>
+</form>
                             )}
 
                             <div className={styles.submitRow}>
@@ -211,7 +201,7 @@ class Login extends React.Component {
 
                             <div>
                                 <FormattedMessage
-                                    defaultMessage="New to Dash or don't have an account yet? {signUp}"
+                                    defaultMessage="New to JumpBlocks or don't have an account yet? {signUp}"
                                     description="Text prompting user to sign up if they don't have an account"
                                     id="dash.login.register"
                                     values={{

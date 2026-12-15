@@ -1,24 +1,26 @@
 const guiColors = {
-    'motion-primary': 'rgb(68, 227, 40)',
-    'motion-primary-transparent': 'rgba(78, 201, 41, 0.9)',
-    'motion-tertiary': 'rgb(112, 204, 51)',
+    'motion-primary': '#469146',
+    'motion-primary-transparent': 'rgba(70, 145, 70, 0.92)',
+    'motion-tertiary': '#2e703f',
 
-    'looks-secondary': 'rgb(119, 216, 50)',
-    'looks-transparent': 'rgba(98, 255, 77, 0.35)',
-    'looks-light-transparent': 'rgba(124, 255, 77, 0.15)',
-    'looks-secondary-dark': 'hsl(104, 42.20%, 51.20%)',
+    'looks-secondary': '#357e46',
+    'looks-transparent': 'rgba(106, 174, 75, 0.35)',
+    'looks-light-transparent': 'rgba(169, 222, 107, 0.2)',
+    'looks-secondary-dark': '#265c34',
 
-    'extensions-primary': 'hsl(91, 85.40%, 65.10%)',
-    'extensions-tertiary': 'rgb(15, 189, 41)',
-    'extensions-transparent': 'hsla(142, 85.40%, 65.10%, 0.35)',
-    'extensions-light': 'hsl(100, 57.90%, 85.10%)',
+    'data-primary': '#4c8e46',
 
-    'drop-highlight': '#a7ff8c'
+    'extensions-primary': '#5aa846',
+    'extensions-tertiary': '#2e703f',
+    'extensions-transparent': 'rgba(106, 174, 75, 0.35)',
+    'extensions-light': '#dff3c4',
+
+    'drop-highlight': '#a9de6b'
 };
 
 const blockColors = {
-    checkboxActiveBackground: 'rgb(97, 255, 76)',
-    checkboxActiveBorder: 'rgb(92, 204, 51)'
+    checkboxActiveBackground: '#6aae4b',
+    checkboxActiveBorder: '#357e46'
 };
 
 export {

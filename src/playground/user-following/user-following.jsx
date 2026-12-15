@@ -162,7 +162,7 @@ const UserFollowing = props => {
                                     onClick={() => window.open(`./user#${followed.id}`, '_blank')}
                                 >
                                     <FramedAvatar
-                                        avatarSrc={`https://api.dashblocks.org/users/avatars/${followed.profile.avatarId}`}
+                                        avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${followed.profile.avatarId}`}
                                         avatarClassName={styles.followAvatar}
                                         className={styles.followAvatarContainer}
                                         frameId={followed.profile.avatarFrame}

@@ -18,7 +18,7 @@ const links = {
         href: username => `https://github.com/${username}/`
     },
     dash: {
-        avatar: userID => `https://api.dashblocks.org/users/avatars/${userID}`,
+        avatar: userID => `https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${userID}`,
         href: username => `https://dashblocks.org/user#${username}`
     }
 };

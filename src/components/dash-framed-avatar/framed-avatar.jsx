@@ -25,7 +25,7 @@ const FramedAvatar = ({
             <img
                 className={styles.frame}
                 draggable={false}
-                src={`https://api.dashblocks.org/avatar-frames/${frameId}`}
+                src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/avatar-frames/${frameId}`}
             />
         )}
     </div>

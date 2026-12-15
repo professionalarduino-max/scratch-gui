@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {FormattedMessage, defineMessages, injectIntl, intlShape} from 'react-intl';
-import HCaptcha from '@hcaptcha/react-hcaptcha';
 import AppStateHOC from '../../lib/app-state-hoc.jsx';
 import render from '../app-target';
 
@@ -17,7 +16,7 @@ import {Footer} from '../render-interface.jsx';
 import * as styles from './register.css';
 
 import {APP_NAME} from '../../lib/brand';
-import {requestDashApi} from '../../lib/dash-api.js';
+import {requestDashApi, saveTokens} from '../../lib/dash-api.js';
 import {applyGuiColors} from '../../lib/themes/guiHelpers';
 import {detectTheme} from '../../lib/themes/themePersistance';
 
@@ -57,17 +56,16 @@ class Register extends React.Component {
             verificationCode: '',
             captchaToken: '',
             requiresVerification: false,
-            waiting: true,
+            waiting: false,
             error: null
         };
-        this.captchaRef = React.createRef();
-    }
+            }
 
     componentDidMount () {
         document.title = `${this.props.intl.formatMessage(messages.title)} - ${APP_NAME}`;
 
         if (this.props.session && this.props.session.username) {
-            window.location.href = '/';
+            window.location.href = './';
         }
     }
 
@@ -105,11 +103,10 @@ class Register extends React.Component {
             if (!result.ok) {
                 throw new Error(result.error || this.props.intl.formatMessage(messages.failedToSignUp));
             }
-            window.location.href = '/login';
+            if (result.access_token) { saveTokens(result.access_token, result.refresh_token); window.location.href = './'; } else { window.location.href = './login'; }
         } catch (error) {
             this.setState({error: error.message});
-            this.captchaRef.current.resetCaptcha();
-        } finally {
+                    } finally {
             this.setState({waiting: false});
         }
     }
@@ -126,7 +123,7 @@ class Register extends React.Component {
                         <div className={styles.section}>
                             <h2>
                                 <FormattedMessage
-                                    defaultMessage="Join Dash"
+                                    defaultMessage="Join JumpBlocks"
                                     description="Register page header"
                                     id="dash.register.joinDash"
                                 />
@@ -229,18 +226,10 @@ class Register extends React.Component {
                                         value={this.state.confirmPassword}
                                         onChange={this.handleChange}
                                     />
-
-                                    <HCaptcha
-                                        ref={this.captchaRef}
-                                        sitekey="71b6ee4a-c34c-4340-9a52-9e5a648e1348"
-                                        // eslint-disable-next-line react/jsx-no-bind
-                                        onVerify={token => this.setState({waiting: false, captchaToken: token})}
-                                    />
-
-                                    <p>
+<p>
                                         <FormattedMessage
                                             // eslint-disable-next-line max-len
-                                            defaultMessage="By using Dash, you agree to our {termsOfService} and {privacyPolicy}."
+                                            defaultMessage="By using JumpBlocks, you agree to our {termsOfService} and {privacyPolicy}."
                                             // eslint-disable-next-line max-len
                                             description="Text to inform users about terms of service and privacy policy when registering"
                                             id="dash.tosAndPrivacy"

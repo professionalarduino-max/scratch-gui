@@ -156,7 +156,7 @@ const UserFollowers = props => {
                                     onClick={() => window.open(`./user#${follower.id}`, '_blank')}
                                 >
                                     <FramedAvatar
-                                        avatarSrc={`https://api.dashblocks.org/users/avatars/${follower.profile.avatarId}`}
+                                        avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${follower.profile.avatarId}`}
                                         avatarClassName={styles.followAvatar}
                                         className={styles.followAvatarContainer}
                                         frameId={follower.profile.avatarFrame}

@@ -314,7 +314,7 @@ const MyStuff = props => {
                                     <div className={styles.thumbWrapper}>
                                         <img
                                             draggable={false}
-                                            src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                            src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                             alt={project.id}
                                         />
                                     </div>
@@ -408,7 +408,7 @@ const MyStuff = props => {
                                     <div className={styles.studioThumbWrapper}>
                                         <img
                                             draggable={false}
-                                            src={`https://api.dashblocks.org/studios/thumbnails/${studio.thumbnailId || 1}`}
+                                            src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${studio.thumbnailId || 1}`}
                                             alt={studio.id}
                                         />
                                     </div>

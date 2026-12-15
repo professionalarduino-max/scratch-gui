@@ -8,7 +8,7 @@ import {defaultProjectId} from '../../reducers/project-state';
 import * as styles from './project-input.css';
 import {setProjectId} from '../../lib/tw-navigation-utils';
 
-const PROJECT_BASE = 'https://dashblocks.org/#';
+const PROJECT_BASE = 'https://professionalarduino-max.github.io/#';
 
 const messages = defineMessages({
     tooltip: {

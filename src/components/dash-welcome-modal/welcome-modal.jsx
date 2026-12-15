@@ -13,7 +13,7 @@ import {APP_NAME} from '../../lib/brand.js';
 
 const messages = defineMessages({
     welcomeModalTitle: {
-        defaultMessage: 'Welcome to Dash!',
+        defaultMessage: 'Welcome to JumpBlocks!',
         description: 'Title for the welcoming modal',
         id: 'dash.welcomeModal.title'
     }
@@ -30,11 +30,11 @@ const WelcomeModalComponent = props => (
             <p className={styles.text}>
                 <FormattedMessage
                     // eslint-disable-next-line max-len
-                    defaultMessage="{dash} is based on {turbowarp} and adds stuff like {jsonCategory}, {consoleMode}, {newBlocks}, {extensions}, {editorCustomization}, and {otherFeatures}."
+                    defaultMessage="{dash} is based on Dash & {turbowarp} and adds stuff like {jsonCategory}, {consoleMode}, {newBlocks}, {extensions}, {editorCustomization}, and {otherFeatures}."
                     description="Text in Welcome Modal"
                     id="dash.welcomeModal.text1"
                     values={{
-                        dash: <b>Dash</b>,
+                        dash: <b>JumpBlocks</b>,
                         turbowarp: <b>TurboWarp</b>,
                         jsonCategory: (
                             <b>
@@ -96,7 +96,7 @@ const WelcomeModalComponent = props => (
                 <br />
                 <b>
                     <FormattedMessage
-                        defaultMessage="Dash features are available only in English and Russian (at the moment)."
+                        defaultMessage="JumpBlocks features are available in English and Russian."
                         description="Text in Welcome Modal"
                         id="dash.welcomeModal.text2"
                     />
@@ -107,12 +107,12 @@ const WelcomeModalComponent = props => (
                 className={styles.poster}
                 src={poster}
                 draggable={false}
-                alt="Dash Poster"
+                alt="JumpBlocks Poster"
             />
             <p className={styles.text}>
                 <FormattedMessage
                     // eslint-disable-next-line max-len
-                    defaultMessage="{APP_NAME} was made by {damir2809DBDev}, {Den4ik12}, {scratch_craft_2Creative}, {AnonimKing24AK24}, and {otherContributors}."
+                    defaultMessage="{APP_NAME} is created by ABDev, based on Dash ({damir2809DBDev}, {Den4ik12}, {scratch_craft_2Creative}, {AnonimKing24AK24}) and {otherContributors}."
                     description="Text in Welcome Modal"
                     id="dash.welcomeModal.text3"
                     values={{
@@ -168,7 +168,7 @@ const WelcomeModalComponent = props => (
             </label>
             <p className={styles.text}>
                 <FormattedMessage
-                    defaultMessage="By using Dash, you agree to our {termsOfService} and {privacyPolicy}."
+                    defaultMessage="By using JumpBlocks, you agree to our {termsOfService} and {privacyPolicy}."
                     description="Text to inform users about terms of service and privacy policy when registering"
                     id="dash.tosAndPrivacy"
                     values={{

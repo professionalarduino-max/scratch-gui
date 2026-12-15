@@ -472,7 +472,7 @@ const Comments = ({className, headerClassName, intl, targetId, scope, session, o
                     <p role="status">
                         <FormattedMessage
                             id="dash.comments.disabled"
-                            defaultMessage="The Dash Team has temporarily disabled posting comments."
+                            defaultMessage="The JumpBlocks Team has temporarily disabled posting comments."
                             description="Global commenting disabled notice"
                         />
                     </p>

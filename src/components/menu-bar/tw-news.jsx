@@ -6,8 +6,7 @@ import {isScratchDesktop} from '../../lib/isScratchDesktop';
 import CloseButton from '../close-button/close-button.jsx';
 import * as styles from './tw-news.css';
 import {isNewYearMode} from '../dash-new-year-mode/new-year-mode.jsx';
-
-import zipprIcon from './zippr.png';
+import {requestDashApi} from '../../lib/dash-api.js';
 
 const getIsClosedInLocalStorage = (key, id) => {
     try {
@@ -25,16 +24,47 @@ const markAsClosedInLocalStorage = (key, id) => {
     }
 };
 
+let cachedAnnouncementPromise = null;
+const fetchAnnouncement = () => {
+    if (!cachedAnnouncementPromise) {
+        cachedAnnouncementPromise = requestDashApi('/site/settings')
+            .then(r => (r.ok ? r.json() : null))
+            .then(d => d?.settings || null)
+            .catch(() => null);
+    }
+    return cachedAnnouncementPromise;
+};
+
+const BANNER_COLORS = {
+    info: '#2e703f',
+    success: '#357e46',
+    warning: '#b4690e',
+    danger: '#b42318'
+};
+
 class TWNews extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
             'handleToggleNewYearMode',
-            'handleClose'
+            'handleClose',
+            'handleCloseAnnouncement'
         ]);
         this.state = {
-            closed: getIsClosedInLocalStorage(props.item, props.id)
+            closed: getIsClosedInLocalStorage(props.item, props.id),
+            announcement: null,
+            announcementClosed: false
         };
+    }
+    componentDidMount () {
+        if (this.props.id === 'site-announcement' && !isScratchDesktop()) {
+            fetchAnnouncement().then(settings => {
+                if (settings && settings.announcementText) {
+                    const closed = getIsClosedInLocalStorage('jb:announcement-closed', settings.announcementText);
+                    this.setState({announcement: settings, announcementClosed: closed});
+                }
+            });
+        }
     }
     handleToggleNewYearMode () {
         if (isNewYearMode()) {
@@ -52,49 +82,66 @@ class TWNews extends React.Component {
             window.dispatchEvent(new Event('resize'));
         });
     }
+    handleCloseAnnouncement () {
+        const text = this.state.announcement?.announcementText || '';
+        if (text) markAsClosedInLocalStorage('jb:announcement-closed', text);
+        this.setState({announcementClosed: true}, () => {
+            window.dispatchEvent(new Event('resize'));
+        });
+    }
     render () {
-        if (this.state.closed || isScratchDesktop()) {
+        if (isScratchDesktop()) {
             return null;
         }
-        return (
-            <>
-                {this.props.id === 'new-compiler' && (<div className={styles.news}>
+        if (this.props.id === 'site-announcement') {
+            const {announcement, announcementClosed} = this.state;
+            if (!announcement || !announcement.announcementText || announcementClosed) {
+                return null;
+            }
+            const bg = BANNER_COLORS[announcement.announcementType] || BANNER_COLORS.info;
+            return (
+                <div
+                    className={styles.news}
+                    style={{background: bg}}
+                >
                     <div className={styles.content}>
                         <div className={styles.text}>
-                            {/* eslint-disable-next-line max-len */}
-                            {`We rewrote the ${APP_NAME} compiler to make projects run even faster. Bugs are possible. `}
-                            <a
-                                href="https://dashblocks.org/docs/new-compiler"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'Learn more.'}
-                            </a>
-                            {' '}
-                            <a
-                                href="https://dashblocks.org/old-compiler"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'Old compiler.'}
-                            </a>
+                            {announcement.announcementText}
+                            {announcement.announcementLink && (
+                                <>
+                                    {' '}
+                                    <a
+                                        href={announcement.announcementLink}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        {'Подробнее →'}
+                                    </a>
+                                </>
+                            )}
                         </div>
                     </div>
                     <CloseButton
                         className={styles.close}
-                        onClick={this.handleClose}
+                        onClick={this.handleCloseAnnouncement}
                     />
-                </div>)}
+                </div>
+            );
+        }
+        if (this.state.closed) {
+            return null;
+        }
+        return (
+            <>
                 {this.props.id === 'dev-version' && (<div className={styles.news}>
                     <div className={styles.content}>
                         <div className={styles.text}>
-                            {/* eslint-disable-next-line max-len */}
-                            {`This is a "Dev" version of ${APP_NAME}. Please do not use this version for real projects, as it may break your projects! `}
+                            {`This is a dev preview of ${APP_NAME}. `}
                             <a
-                                href="https://dashblocks.org"
+                                href="https://professionalarduino-max.github.io/"
                                 rel="noreferrer"
                             >
-                                {'Main version.'}
+                                {'Main site.'}
                             </a>
                         </div>
                     </div>
@@ -106,16 +153,7 @@ class TWNews extends React.Component {
                 {this.props.id === 'new-year' && (<div className={styles.news}>
                     <div className={styles.content}>
                         <div className={styles.text}>
-                            {/* eslint-disable-next-line max-len */}
-                            {'Happy New Year! Participate in '}
-                            <a
-                                href="https://dashblocks.org/studio#129"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'Dash New Year Game-Jam Event'}
-                            </a>
-                            {', and enjoy the festive theme while it lasts! '}
+                            {`Happy New Year from ${APP_NAME}! Enjoy the festive theme. `}
                             <button
                                 onClick={this.handleToggleNewYearMode}
                                 className={styles.linkStyle}
@@ -129,55 +167,11 @@ class TWNews extends React.Component {
                         onClick={this.handleClose}
                     />
                 </div>)}
-                {this.props.id === 'support' && (<div className={styles.news}>
-                    <div className={styles.content}>
-                        <div className={styles.text}>
-                            {/* eslint-disable-next-line max-len */}
-                            {'Support development, help us host community, and get exclusive benefits by '}
-                            <a
-                                href="support"
-                                rel="noreferrer"
-                            >
-                                {'supporting us'}
-                            </a>
-                            {'!'}
-                        </div>
-                    </div>
-                    <CloseButton
-                        className={styles.close}
-                        onClick={this.handleClose}
-                    />
-                </div>)}
-                {this.props.id === 'collab-zippr' && (<div className={styles.news}>
-                    <div className={styles.content}>
-                        <img
-                            src={zipprIcon}
-                            draggable={false}
-                            className={styles.icon}
-                            width={20}
-                            height={20}
-                        />
-                        <div className={styles.text}>
-                            <b>{'Dash x zippr '}</b>
-                            {`collaboration! Enjoy the festive theme while it lasts. Also you can `}
-                            <a
-                                href="https://www.zipprpj.website/#/"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'check zippr out.'}
-                            </a>
-                        </div>
-                    </div>
-                    <CloseButton
-                        className={styles.close}
-                        onClick={this.handleClose}
-                    />
-                </div>)}
             </>
         );
     }
 }
+
 TWNews.propTypes = {
     id: PropTypes.string.isRequired,
     item: PropTypes.string.isRequired

@@ -191,12 +191,12 @@ const RenderVersion = () => {
     const [version, setVersion] = React.useState();
 
     const fetchVersion = () => {
-        fetch('https://api.github.com/repos/DashBlocks/dashblocks.github.io/commits')
+        fetch('https://api.github.com/repos/professionalarduino-max/scratch-gui/commits')
             .then(response => response.json())
             .then(data => {
                 const latestCommit = data[0];
                 const matchedVersion = latestCommit.commit.message.match(/^(\[(\d+(\.\d+)*)\])/);
-                setVersion((matchedVersion && matchedVersion.length > 2) ? matchedVersion[2] : null);
+                setVersion((matchedVersion && matchedVersion.length > 2) ? matchedVersion[2] : '1.0');
             });
     };
 
@@ -207,7 +207,7 @@ const RenderVersion = () => {
     return (
         <div className={styles.footerText}>
             <div className={styles.commitVersion}>
-                {window.location.href.startsWith('https://dashblocks.org/scratch-gui') ? 'Dev' : (version ? `v${version}` : '?')}
+                {window.location.href.startsWith('https://professionalarduino-max.github.io/scratch-gui') ? 'Dev' : (version ? `v${version}` : '?')}
             </div>
         </div>
     );
@@ -294,11 +294,11 @@ const Footer = () => (
                 <div className={styles.footerSection}>
                     <a href="https://dashblocks.org/desktop">
                         {/* Do not translate */}
-                        {'Dash Desktop'}
+                        {'JumpBlocks Desktop'}
                     </a>
                     <a href="https://dashblocks.org/packager">
                         {/* Do not translate */}
-                        {'Dash Packager'}
+                        {'JumpBlocks Packager'}
                     </a>
                     <a href="https://dashblocks.org/docs/embedding">
                         <FormattedMessage
@@ -330,14 +330,14 @@ const Footer = () => (
                             id="dash.home.forum"
                         />
                     </a> */}
-                    <a href="user#DashBlocks">
+                    <a href="https://github.com/professionalarduino-max/scratch-gui/issues" target="_blank" rel="noreferrer">
                         <FormattedMessage
                             defaultMessage="Feedback & Bugs"
                             description="Link to feedback/bugs page"
                             id="tw.feedback"
                         />
                     </a>
-                    <a href="https://github.com/DashBlocks/">
+                    <a href="https://github.com/professionalarduino-max/scratch-gui" target="_blank" rel="noreferrer">
                         <FormattedMessage
                             defaultMessage="Source Code"
                             description="Link to source code"
@@ -477,7 +477,7 @@ const WhatsHappening = ({intl}) => {
                 >
                     <FramedAvatar
                         // eslint-disable-next-line max-len
-                        avatarSrc={`https://api.dashblocks.org/users/avatars/${action.author.profile.avatarId}`}
+                        avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${action.author.profile.avatarId}`}
                         avatarClassName={styles.actionAvatar}
                         className={styles.actionAvatarContainer}
                         frameId={action.author.profile.avatarFrame}
@@ -549,10 +549,10 @@ const WhatsNew = () => {
     const [error, setError] = useState();
 
     useEffect(() => {
-        fetch('https://api.github.com/repos/DashBlocks/dashblocks.github.io/commits')
+        fetch('https://api.github.com/repos/professionalarduino-max/scratch-gui/commits')
             .then(response => response.json())
             .then(data => {
-                setCommits(data.slice(0, 10));
+                setCommits(Array.isArray(data) ? data.slice(0, 10) : []);
                 setLoading(false);
             })
             .catch(err => {
@@ -922,7 +922,7 @@ class Interface extends React.PureComponent {
                                             <div className={styles.projectRelatedThumbWrapper}>
                                                 <img
                                                     draggable={false}
-                                                    src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                                    src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                                     alt={project.id}
                                                 />
                                             </div>
@@ -994,7 +994,7 @@ class Interface extends React.PureComponent {
                                                 <img
                                                     draggable={false}
                                                     // eslint-disable-next-line max-len
-                                                    src={`https://api.dashblocks.org/studios/thumbnails/${studio.thumbnailId || 1}`}
+                                                    src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${studio.thumbnailId || 1}`}
                                                     alt={studio.id}
                                                 />
                                             </div>
@@ -1071,7 +1071,7 @@ class Interface extends React.PureComponent {
                                             <div className={styles.projectRelatedThumbWrapper}>
                                                 <img
                                                     draggable={false}
-                                                    src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                                    src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                                     alt={project.id}
                                                 />
                                             </div>
@@ -1133,7 +1133,7 @@ class Interface extends React.PureComponent {
                                             <div className={styles.projectRelatedStudioThumbWrapper}>
                                                 <img
                                                     draggable={false}
-                                                    src={`https://api.dashblocks.org/studios/thumbnails/${studio.thumbnailId || 1}`}
+                                                    src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${studio.thumbnailId || 1}`}
                                                     alt={studio.id}
                                                 />
                                             </div>
@@ -1183,7 +1183,7 @@ class Interface extends React.PureComponent {
                                             <div className={styles.projectRelatedThumbWrapper}>
                                                 <img
                                                     draggable={false}
-                                                    src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                                    src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                                     alt={project.id}
                                                 />
                                             </div>
@@ -1221,7 +1221,7 @@ class Interface extends React.PureComponent {
                                     <div className={classNames(styles.section, styles.projectCredit)}>
                                         <FramedAvatar
                                             // eslint-disable-next-line max-len
-                                            avatarSrc={`https://api.dashblocks.org/users/avatars/${this.state.parentProjectMetadata.author.profile.avatarId}`}
+                                            avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${this.state.parentProjectMetadata.author.profile.avatarId}`}
                                             avatarClassName={styles.actionAvatar}
                                             className={styles.actionAvatarContainer}
                                             frameId={this.state.parentProjectMetadata.author.profile.avatarFrame}

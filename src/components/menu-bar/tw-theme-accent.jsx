@@ -26,15 +26,15 @@ import customIcon from './icon--edit.svg';
 import * as styles from './settings-menu.css';
 
 const options = defineMessages({
-    [ACCENT_ORANGE]: {
-        defaultMessage: 'Orange',
-        description: 'Name of the orange color scheme, used by Dash by default',
-        id: 'tw.accent.orange'
-    },
     [ACCENT_GREEN]: {
         defaultMessage: 'Green',
-        description: 'Name of the green color scheme, created by Dash developer',
+        description: 'Name of the green color scheme, used by JumpBlocks by default',
         id: 'tw.accent.green'
+    },
+    [ACCENT_ORANGE]: {
+        defaultMessage: 'Orange',
+        description: 'Name of the orange color scheme, used by Dash',
+        id: 'tw.accent.orange'
     },
     [ACCENT_RED]: {
         defaultMessage: 'Red',

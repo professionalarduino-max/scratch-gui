@@ -136,7 +136,7 @@ body {
 }
 
 .dash-supporter-role-badge {
-    background: linear-gradient(to right, #ff884c, #ff574d, #ffa74d, #f4654a);
+    background: linear-gradient(to right, #357e46, #6aae4b, #a9de6b, #2e703f);
     background-size: 200%;
     animation: dash-supporter-role-badge-anim ease-in-out 6s infinite;
 }

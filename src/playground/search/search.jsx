@@ -325,7 +325,7 @@ const Search = props => {
                                     <div className={styles.thumbWrapper}>
                                         <img
                                             draggable={false}
-                                            src={`https://api.dashblocks.org/projects/thumbnails/${item.thumbnailId || 1}`}
+                                            src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${item.thumbnailId || 1}`}
                                             alt={item.id}
                                             // eslint-disable-next-line react/jsx-no-bind
                                             onClick={() => window.open(`./#${item.id}`, '_blank')}
@@ -364,7 +364,7 @@ const Search = props => {
                                     <div className={styles.studioThumbWrapper}>
                                         <img
                                             draggable={false}
-                                            src={`https://api.dashblocks.org/studios/thumbnails/${item.thumbnailId || 1}`}
+                                            src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${item.thumbnailId || 1}`}
                                             alt={item.id}
                                             // eslint-disable-next-line react/jsx-no-bind
                                             onClick={() => window.open(`./studio#${item.id}`, '_blank')}

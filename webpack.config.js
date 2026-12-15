@@ -291,7 +291,7 @@ module.exports = [
                 chunks: ['desktop'],
                 template: 'src/playground/simple.ejs',
                 filename: 'desktop.html',
-                title: `${APP_NAME} Desktop - Dash as a desktop app`,
+                title: `${APP_NAME} Desktop`,
                 ...htmlWebpackPluginCommon
             }),
             new HtmlWebpackPlugin({

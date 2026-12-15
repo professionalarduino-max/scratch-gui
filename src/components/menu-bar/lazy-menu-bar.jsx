@@ -352,18 +352,18 @@ class LazyMenuBar extends React.Component {
                 <React.Fragment>
                     {menuBar}
                     {/* !process.env.OLD_COMPILER && (<TWNews item='dash:news1' id='new-compiler' />) */}
-                    {window.location.href.startsWith('https://dashblocks.org/scratch-gui') && (<TWNews
-                        item="dash:news2"
+                    {window.location.href.startsWith('https://professionalarduino-max.github.io/scratch-gui') && (<TWNews
+                        item="jb:news-dev"
                         id="dev-version"
                     />)}
-                    {<TWNews
-                        item="dash:news3"
+                    <TWNews
+                        item="jb:announcement"
+                        id="site-announcement"
+                    />
+                    <TWNews
+                        item="jb:news-ny"
                         id="new-year"
-                    />}
-                    {<TWNews
-                        item="dash:news4"
-                        id="support"
-                    />}
+                    />
                     {/* <TWNews
                         item="dash:news5"
                         id="collab-zippr"

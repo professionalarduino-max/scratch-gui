@@ -318,7 +318,7 @@ const Studio = props => {
                         <div className={styles.studioHeader}>
                             <img
                                 className={styles.studioThumbnail}
-                                src={`https://api.dashblocks.org/studios/thumbnails/${studioData.thumbnailId || studioData.id}?t=${thumbnailCacheBuster}`}
+                                src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/studios/thumbnails/${studioData.thumbnailId || studioData.id}?t=${thumbnailCacheBuster}`}
                                 alt=""
                             />
                             {isOwner && (
@@ -470,7 +470,7 @@ const Studio = props => {
                                                 href={`user#${studioData.owner.id}`}
                                             >
                                                 <FramedAvatar
-                                                    avatarSrc={`https://api.dashblocks.org/users/avatars/${studioData.owner.profile.avatarId}`}
+                                                    avatarSrc={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/users/avatars/${studioData.owner.profile.avatarId}`}
                                                     avatarClassName={styles.thumbnail}
                                                     className={styles.avatar}
                                                     frameId={studioData.owner.profile.avatarFrame}
@@ -574,7 +574,7 @@ const Studio = props => {
                                                 required
                                                 value={projectUrl}
                                                 // Do not translate
-                                                placeholder="https://dashblocks.org/#xxxx"
+                                                placeholder="https://professionalarduino-max.github.io/#xxxx"
                                                 disabled={addingProject}
                                                 // eslint-disable-next-line react/jsx-no-bind
                                                 onChange={event => setProjectUrl(event.target.value)}
@@ -614,7 +614,7 @@ const Studio = props => {
                                                 <div className={styles.thumbWrapper}>
                                                     <img
                                                         draggable={false}
-                                                        src={`https://api.dashblocks.org/projects/thumbnails/${project.thumbnailId || 1}`}
+                                                        src={`https://yggkbnmgpekpidbvpkfk.supabase.co/functions/v1/api/projects/thumbnails/${project.thumbnailId || 1}`}
                                                         alt={project.id}
                                                         // eslint-disable-next-line react/jsx-no-bind
                                                         onClick={() => window.open(`./#${project.id}`, '_blank')}
