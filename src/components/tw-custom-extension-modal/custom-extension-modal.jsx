@@ -86,7 +86,7 @@ const CustomExtensionModal = props => (
                         value={props.url}
                         onChange={props.onChangeURL}
                         onKeyDown={props.onKeyDown}
-                        placeholder="https://dashblocks.org/extensions/..."
+                        placeholder="https://professionalarduino-max.github.io/extensions/..."
                         autoFocus
                     />
                 </React.Fragment>

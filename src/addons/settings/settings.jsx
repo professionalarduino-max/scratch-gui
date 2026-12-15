@@ -1102,7 +1102,7 @@ class AddonSettingsComponent extends React.Component {
                             />
                         </div>
                         <a
-                            href="https://scratch.mit.edu/users/damir2809/#comments"
+                            href="https://github.com/professionalarduino-max/scratch-gui/issues"
                             target="_blank"
                             rel="noreferrer"
                             className={styles.feedbackButtonOuter}

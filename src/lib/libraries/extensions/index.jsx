@@ -50,17 +50,19 @@ import twIcon from './tw/jump.svg';
 import customExtensionIcon from './custom/custom.svg';
 import returnIcon from './custom/return.svg';
 import legacyListsIcon from './custom/legacy-lists.svg';
-import galleryIcon from './gallery/gallery.svg';
+import galleryIcon from './gallery/gallery-jump.svg';
 import consolePlusIcon from './jump/console-plus.svg';
 import consolePlusInsetIcon from './jump/console-plus-small.svg';
 import dashfxIcon from './jump/dashfx.svg';
 import dashfxInsetIcon from './jump/dashfx-small.svg';
+import jumpApiIcon from './jump/jump-api.svg';
+import jumpApiInsetIcon from './jump/jump-api-small.svg';
 
 const jumpExtUrl = file => {
     if (typeof window !== 'undefined' && window.location && window.location.hostname === 'localhost') {
-        return `${window.location.origin}/extensions/${file}`;
+        return `${window.location.origin}/jump-extensions/${file}`;
     }
-    return `https://professionalarduino-max.github.io/extensions/${file}`;
+    return `https://professionalarduino-max.github.io/jump-extensions/${file}`;
 };
 import {APP_NAME} from '../../brand';
 
@@ -433,9 +435,9 @@ export default [
                 href="user#1"
                 target="_blank"
                 rel="noreferrer"
-                key="AbdMaster2013"
+                key="ABDev"
             >
-                {'AbdMaster2013'}
+                {'ABDev'}
             </a>
         ],
         tags: ['jump'],
@@ -470,6 +472,34 @@ export default [
         featured: true
     },
     {
+        name: 'Jump API',
+        extensionId: 'jumpapi',
+        extensionURL: jumpExtUrl('jump-api.js'),
+        iconURL: jumpApiIcon,
+        insetIconURL: jumpApiInsetIcon,
+        description: (
+            <FormattedMessage
+                defaultMessage="Official JumpBlocks API: users, projects, studios, comments, search, featured content, and JSON helpers."
+                description="Description for the Jump API extension"
+                id="jb.extension.jumpApi.description"
+            />
+        ),
+        credits: [
+            <a
+                href="user#1"
+                target="_blank"
+                rel="noreferrer"
+                key="ABDev"
+            >
+                {'ABDev'}
+            </a>
+        ],
+        tags: ['jump'],
+        internetConnectionRequired: true,
+        incompatibleWithScratch: true,
+        featured: true
+    },
+    {
         // Not really an extension, but it's easiest to present it as one
         name: (
             <FormattedMessage
@@ -487,7 +517,7 @@ export default [
                 id="tw.customExtension.description"
             />
         ),
-        tags: ['dash'],
+        tags: ['jump', 'dash'],
         featured: true
         // Not marked as incompatible with Scratch so that clicking on it doesn't show a prompt
     }
@@ -504,7 +534,7 @@ export const galleryLoading = {
             }}
         />
     ),
-    href: 'https://dashblocks.org/extensions',
+    href: 'https://professionalarduino-max.github.io/extensions/',
     extensionId: 'gallery',
     iconURL: galleryIcon,
     description: (
@@ -515,7 +545,7 @@ export const galleryLoading = {
             id="dash.extensionGallery.loading"
         />
     ),
-    tags: ['dash'],
+    tags: ['jump'],
     featured: true
 };
 
@@ -530,18 +560,18 @@ export const galleryMore = {
             }}
         />
     ),
-    href: 'https://dashblocks.org/extensions',
+    href: 'https://professionalarduino-max.github.io/extensions/',
     extensionId: 'gallery',
     iconURL: galleryIcon,
     description: (
         <FormattedMessage
             // eslint-disable-next-line max-len
-            defaultMessage="Learn more about extensions at dashblocks.org/extensions."
+            defaultMessage="Learn more about extensions at professionalarduino-max.github.io/extensions."
             description="Appears after the extension list from the gallery was loaded successfully"
             id="dash.extensionGallery.more"
         />
     ),
-    tags: ['dash'],
+    tags: ['jump'],
     featured: true
 };
 
@@ -556,17 +586,17 @@ export const galleryError = {
             }}
         />
     ),
-    href: 'https://dashblocks.org/extensions',
+    href: 'https://professionalarduino-max.github.io/extensions/',
     extensionId: 'gallery',
     iconURL: galleryIcon,
     description: (
         <FormattedMessage
             // eslint-disable-next-line max-len
-            defaultMessage="Error loading extension gallery. Visit dashblocks.org/extensions to find more extensions."
+            defaultMessage="Error loading extension gallery. Visit professionalarduino-max.github.io/extensions to find more extensions."
             description="Appears when an error occurred loading extension list from the custom extension gallery"
             id="dash.extensionGallery.error"
         />
     ),
-    tags: ['dash'],
+    tags: ['jump'],
     featured: true
 };

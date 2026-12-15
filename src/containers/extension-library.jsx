@@ -50,7 +50,7 @@ const translateGalleryItem = (extension, locale) => ({
 const creditLinkShortcuts = {
     _scratch_: credit => `https://scratch.mit.edu/users/${credit.name}`,
     _github_: credit => `https://github.com/${credit.name}`,
-    _dash_: credit => `https://dashblocks.org/user#${credit.name}`
+    _dash_: credit => (credit.name === 'ABDev' ? 'user#1' : `https://dashblocks.org/user#${credit.name}`)
 };
 const creditLink = credit => credit.link;
 
@@ -150,9 +150,12 @@ const getLibrary = () => extensions.map(extension => ({
     description: extension.description,
     descriptionTranslations: extension.descriptionTranslations || {},
     extensionId: extension.id,
-    extensionURL: extension.code?.startsWith('http') ? extension.code : `https://dashblocks.org/extensions/static/extensions/${extension.code}`,
-    iconURL: extension.banner?.startsWith('http') ? extension.banner : `https://dashblocks.org/extensions/static/images/${extension.banner || 'unknown.svg'}`,
-    tags: ['dash'],
+    extensionURL: extension.code?.startsWith('http') ? extension.code : `https://professionalarduino-max.github.io/extensions/static/extensions/${extension.code}`,
+    iconURL: extension.banner?.startsWith('http') ? extension.banner : `https://professionalarduino-max.github.io/extensions/static/images/${extension.banner || 'unknown.svg'}`,
+    tags: (
+        (typeof extension.code === 'string' && extension.code.startsWith('ABDev/')) ||
+        (extension.creator && (extension.creator.name === 'ABDev' || (Array.isArray(extension.creator) && extension.creator.some(c => c && c.name === 'ABDev'))))
+    ) ? ['jump'] : ['dash'],
     credits: [
         ...(Array.isArray(extension.creator) ? extension.creator : [extension.creator] || []).map(credit => {
             if (typeof credit === 'string') return credit;
@@ -169,7 +172,7 @@ const getLibrary = () => extensions.map(extension => ({
         }),
         ...(extension.notes ? [extension.notes] : [])
     ],
-    docsURI: extension.documentation ? `https://dashblocks.org/extensions/static/documentations/${extension.documentation}.md` : null,
+    docsURI: extension.documentation ? `https://professionalarduino-max.github.io/extensions/static/documentations/${extension.documentation}.md` : null,
     samples: /* extension.samples ? extension.samples.map(sample => ({
             href: `${process.env.ROOT}editor?project_url=https://extensions.turbowarp.org/samples/${encodeURIComponent(sample)}.sb3`,
             text: sample
@@ -302,7 +305,7 @@ class ExtensionLibrary extends React.PureComponent {
 
         library.push('---');
         
-        const addedIds = new Set();
+        const addedIds = new Set(extensionLibraryContent.map(i => i && i.extensionId).filter(Boolean));
         if (this.state.gallery) {
             library.push(toLibraryItem(galleryMore));
             const filteredGallery = this.state.gallery

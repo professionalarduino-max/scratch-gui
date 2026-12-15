@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <defs>
+    <clipPath id="bgClip">
+      <rect width="600" height="300" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bgClip)">
+    <!-- Soft vibrant emerald base + 2 calm geometric circles (matches Console+ & DashFX) -->
+    <rect width="600" height="300" fill="#1f7a4c" />
+    <circle cx="95" cy="28" r="155" fill="#278f5a" />
+    <circle cx="520" cy="275" r="175" fill="#17613c" />
+
+    <!-- Subtle connecting lines from hub to 3 satellite nodes -->
+    <line x1="162" y1="150" x2="226" y2="150" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.65" />
+    <line x1="374" y1="120" x2="442" y2="96" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.65" />
+    <line x1="374" y1="180" x2="442" y2="204" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.65" />
+
+    <!-- Left satellite node (user) -->
+    <circle cx="136" cy="150" r="30" fill="#124c2f" opacity="0.28" transform="translate(0,6)" />
+    <circle cx="136" cy="150" r="30" fill="#ffffff" />
+    <circle cx="136" cy="143" r="7.5" fill="#1f7a4c" />
+    <path d="M 123 162 C 123 154.5 149 154.5 149 162" fill="#1f7a4c" />
+
+    <!-- Right-top satellite node (project/layers) -->
+    <circle cx="468" cy="88" r="28" fill="#124c2f" opacity="0.28" transform="translate(0,6)" />
+    <circle cx="468" cy="88" r="28" fill="#ffffff" />
+    <rect x="455" y="77" width="26" height="17" rx="3.5" fill="none" stroke="#1f7a4c" stroke-width="4" />
+    <circle cx="463" cy="84" r="2.2" fill="#a9de6b" />
+    <path d="M 459 91 L 467 84 L 473 89 L 478 85" fill="none" stroke="#1f7a4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Right-bottom satellite node (data/bars) -->
+    <circle cx="468" cy="212" r="28" fill="#124c2f" opacity="0.28" transform="translate(0,6)" />
+    <circle cx="468" cy="212" r="28" fill="#ffffff" />
+    <rect x="455" y="213" width="6" height="11" rx="2.5" fill="#1f7a4c" />
+    <rect x="465" y="205" width="6" height="19" rx="2.5" fill="#469146" />
+    <rect x="475" y="199" width="6" height="25" rx="2.5" fill="#a9de6b" />
+
+    <!-- Central server/API card shadow -->
+    <rect x="218" y="82" width="164" height="148" rx="22" fill="#0d3a23" opacity="0.32" />
+    <!-- Central dark-slate API hub card (matches Console+ dark card) -->
+    <rect x="218" y="74" width="164" height="148" rx="22" fill="#0f2922" />
+
+    <!-- 3 stacked server rack bars inside card -->
+    <rect x="238" y="96" width="124" height="28" rx="9" fill="#183f34" />
+    <circle cx="253" cy="110" r="5" fill="#a9de6b" />
+    <rect x="267" y="106.5" width="52" height="7" rx="3.5" fill="#4f8f76" />
+    <circle cx="347" cy="110" r="3" fill="#63d2ff" />
+
+    <rect x="238" y="134" width="124" height="28" rx="9" fill="#183f34" />
+    <circle cx="253" cy="148" r="5" fill="#63d2ff" />
+    <rect x="267" y="144.5" width="68" height="7" rx="3.5" fill="#4f8f76" />
+    <circle cx="347" cy="148" r="3" fill="#ffd166" />
+
+    <rect x="238" y="172" width="124" height="28" rx="9" fill="#183f34" />
+    <circle cx="253" cy="186" r="5" fill="#ffd166" />
+    <rect x="267" y="182.5" width="40" height="7" rx="3.5" fill="#4f8f76" />
+    <circle cx="347" cy="186" r="3" fill="#a9de6b" />
+
+    <!-- Lime accent badge in top-left/top-right with bidirectional sync arrows (like + in Console+) -->
+    <circle cx="378" cy="78" r="32" fill="#0d3a23" opacity="0.25" transform="translate(0,5)" />
+    <circle cx="378" cy="78" r="32" fill="#a9de6b" />
+    <!-- Crisp bidirectional arrows -->
+    <path d="M 364 72 L 390 72 M 383 65 L 390 72 L 383 79" fill="none" stroke="#0f2922" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 392 85 L 366 85 M 373 78 L 366 85 L 373 92" fill="none" stroke="#0f2922" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
