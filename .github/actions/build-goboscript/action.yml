@@ -17,9 +17,16 @@ runs:
         path: .wasm-src/sb2gs
         persist-credentials: false
 
-    - uses: jetli/wasm-pack-action@v0.4.0
-      with:
-        version: latest
+    - name: Install wasm-pack v0.13.1
+      shell: bash
+      run: |
+        mkdir -p "$HOME/.cargo/bin"
+        curl -fsSL "https://github.com/wasm-bindgen/wasm-pack/releases/download/v0.13.1/wasm-pack-v0.13.1-x86_64-unknown-linux-musl.tar.gz" \
+          | tar -xz -C /tmp
+        mv /tmp/wasm-pack-v0.13.1-x86_64-unknown-linux-musl/wasm-pack "$HOME/.cargo/bin/wasm-pack"
+        chmod +x "$HOME/.cargo/bin/wasm-pack"
+        echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+        "$HOME/.cargo/bin/wasm-pack" --version
 
     - name: Build browser modules
       shell: bash
@@ -27,7 +34,7 @@ runs:
         rustup toolchain install nightly stable --profile minimal
         out="$GITHUB_WORKSPACE/static/goboscript"
 
-        # --no-opt skips wasm-opt which fails validation on newer nightly Rust bulk-memory output
+        # --no-opt skips wasm-opt which can fail validation on newer nightly Rust output
         RUSTUP_TOOLCHAIN=nightly RUSTFLAGS="" wasm-pack build .wasm-src/goboscript \
           --release --no-opt --target web --out-dir "$out/compiler" --out-name goboscript
 
