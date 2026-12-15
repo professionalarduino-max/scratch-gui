@@ -2,7 +2,7 @@ import projectData from './project-data';
 
 /* eslint-disable import/no-unresolved */
 import overrideDefaultProject from '!arraybuffer-loader!./override-default-project.sb3';
-import Dashy from '!raw-loader!./Dashy.svg';
+import Jump from '!raw-loader!./Jump.svg';
 /* eslint-enable import/no-unresolved */
 import {TextEncoder} from '../tw-text-encoder';
 
@@ -31,10 +31,10 @@ const defaultProject = translator => {
         dataFormat: 'JSON',
         data: JSON.stringify(projectJson)
     }, {
-        id: '52054ba69ddc88a2b32de72ca9d4b502',
+        id: 'a853348536f397737532b3845d1b7e4a',
         assetType: 'ImageVector',
         dataFormat: 'SVG',
-        data: encoder.encode(Dashy)
+        data: encoder.encode(Jump)
     }];
 };
 

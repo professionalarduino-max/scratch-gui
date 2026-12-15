@@ -49,23 +49,23 @@ const projectData = translateFunction => {
             },
             {
                 isStage: false,
-                name: 'Dashy',
-                objName: 'Dashy',
+                name: 'Jump',
+                objName: 'Jump',
                 variables: {},
                 lists: {},
                 broadcasts: {},
                 blocks: {},
                 comments: {},
-                currentCostume: 1,
+                currentCostume: 0,
                 costumes: [
                     {
-                        name: 'Dashy',
+                        name: 'Jump',
                         bitmapResolution: 1,
                         dataFormat: 'svg',
-                        assetId: '52054ba69ddc88a2b32de72ca9d4b502',
-                        md5ext: '52054ba69ddc88a2b32de72ca9d4b502.svg',
-                        rotationCenterX: 63.434549598065985,
-                        rotationCenterY: 54.423761890477465
+                        assetId: 'a853348536f397737532b3845d1b7e4a',
+                        md5ext: 'a853348536f397737532b3845d1b7e4a.svg',
+                        rotationCenterX: 55,
+                        rotationCenterY: 55
                     }
                 ],
                 sounds: [],
@@ -87,8 +87,8 @@ const projectData = translateFunction => {
             vm: '0.2.0',
             agent: '',
             platform: {
-                name: 'Dash',
-                url: 'https://dashblocks.org/'
+                name: 'JumpBlocks',
+                url: 'https://professionalarduino-max.github.io/'
             }
         }
     });

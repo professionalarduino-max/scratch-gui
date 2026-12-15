@@ -2,7 +2,7 @@ import {defineMessages} from 'react-intl';
 
 export default defineMessages({
     dash: {
-        defaultMessage: 'Dash',
+        defaultMessage: 'Jump',
         description: 'Tag for filtering a library for Dash-created content',
         id: 'dash.libraryTags.dash'
     },

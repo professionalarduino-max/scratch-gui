@@ -39,7 +39,7 @@ const Desktop = () => {
                 </h1>
             </header>
             <section>
-                <p>Dash as a desktop app.</p>
+                <p>{APP_NAME} as a desktop app.</p>
                 <img
                     className={styles.screenshot}
                     loading="lazy"

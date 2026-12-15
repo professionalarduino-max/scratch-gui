@@ -119,7 +119,7 @@ class CollaboratorsModal extends React.Component {
                     <p>
                         <FormattedMessage
                             id="dash.collaboration.explanation"
-                            defaultMessage="Add a Dash user. Add the same username again to update their role."
+                            defaultMessage="Add a JumpBlocks user. Add the same username again to update their role."
                             description="How the project owner manages collaborators"
                         />
                     </p>

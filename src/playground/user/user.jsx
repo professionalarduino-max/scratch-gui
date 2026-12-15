@@ -278,7 +278,7 @@ const User = props => {
                         </h4>
                         <FormattedMessage
                         // eslint-disable-next-line max-len
-                            defaultMessage='Created the first project "{firstProject}" on Dash.'
+                            defaultMessage='Created the first project "{firstProject}" on JumpBlocks.'
                             // eslint-disable-next-line max-len
                             description="Description for achievement for creating the first project, with a link to the project"
                             id="dash.user.achievements.firstProject.info"
@@ -312,7 +312,7 @@ const User = props => {
                         />
                     </h4>
                     <FormattedMessage
-                        defaultMessage="Reached {count} projects on Dash."
+                        defaultMessage="Reached {count} projects on JumpBlocks."
                         description="Description for achievement for reached projects"
                         id="dash.user.achievements.reachedProjectsCount.info"
                         values={{
@@ -337,7 +337,7 @@ const User = props => {
                         />
                     </h4>
                     <FormattedMessage
-                        defaultMessage="Reached {count} followers on Dash."
+                        defaultMessage="Reached {count} followers on JumpBlocks."
                         description="Description for achievement of reached followers"
                         id="dash.user.achievements.reachedFollowersCount.info"
                         values={{

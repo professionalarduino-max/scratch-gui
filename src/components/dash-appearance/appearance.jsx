@@ -515,7 +515,7 @@ class Appearance extends React.Component {
                             {error === 'frame-saved-gradient-requires-support' ? (
                                 <FormattedMessage
                                     id="dash.appearance.frameSavedGradientRequiresSupport"
-                                    defaultMessage="Your frame was saved. Support Dash to save your gradient."
+                                    defaultMessage="Your frame was saved. Support JumpBlocks to save your gradient."
                                     description="The frame was saved, but the gradient requires Dash Support"
                                 />
                             ) : error === 'partial' ? (

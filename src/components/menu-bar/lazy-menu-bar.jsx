@@ -321,7 +321,7 @@ class LazyMenuBar extends React.Component {
                                 onMouseUp={() => window.open('./register', '_blank')}
                             >
                                 <FormattedMessage
-                                    defaultMessage="Join Dash"
+                                    defaultMessage="Join Jump"
                                     description="Link for creating a Dash account"
                                     id="dash.menuBar.joinDash"
                                 />

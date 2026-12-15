@@ -169,7 +169,7 @@ export class Support extends React.Component {
                             </h2>
                             <p>
                                 <FormattedMessage
-                                    defaultMessage="Support development and get exclusive benefits by donating to Dash!"
+                                    defaultMessage="Support development and get exclusive benefits by supporting JumpBlocks!"
                                     description="Description of the support page"
                                     id="dash.support.description"
                                 />
@@ -240,7 +240,7 @@ export class Support extends React.Component {
                                     id="dash.support.refundContact"
                                     values={{
                                         contactUs: (
-                                            <a href="mailto:contact@dashblocks.org">contact us</a>
+                                            <a href="https://github.com/professionalarduino-max" target="_blank" rel="noreferrer">contact us on GitHub</a>
                                         )
                                     }}
                                 />
