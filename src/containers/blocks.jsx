@@ -263,6 +263,10 @@ class Blocks extends React.Component {
         toolboxWorkspace.registerButtonCallback('OPEN_EXTENSION_DOCS', block => {
             const docsURI = block.callbackData_;
             const url = new URL(docsURI);
+            if (url.hostname === 'dashblocks.org' || docsURI === 'https://docs.turbowarp.org/blocks') {
+                openComingSoon(isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation');
+                return;
+            }
             if (url.protocol === 'http:' || url.protocol === 'https:') {
                 window.open(docsURI, '_blank');
             }

@@ -46,7 +46,7 @@ import gdxforInsetIconURL from './gdxfor/gdxfor-small.svg';
 import gdxforConnectionIconURL from './gdxfor/gdxfor-illustration.svg';
 import gdxforConnectionSmallIconURL from './gdxfor/gdxfor-small.svg';
 
-import twIcon from './tw/dash.svg';
+import twIcon from './tw/jump.svg';
 import customExtensionIcon from './custom/custom.svg';
 import returnIcon from './custom/return.svg';
 import legacyListsIcon from './custom/legacy-lists.svg';
@@ -412,7 +412,7 @@ export default [
             />
         ),
         incompatibleWithScratch: true,
-        tags: ['dash'],
+        tags: ['jump'],
         featured: true
     },
     {
