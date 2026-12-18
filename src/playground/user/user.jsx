@@ -603,7 +603,7 @@ const User = props => {
                     id="dash.home.whatsHappening.sharedProject"
                     values={{
                         user: <b>{userData.username}</b>,
-                        project: <a href={`/#${action.project.id}`}>{action.project.name}</a>
+                        project: <a href={`./#${action.project.id}`}>{action.project.name}</a>
                     }}
                 />
             );
@@ -615,7 +615,7 @@ const User = props => {
                     id="dash.home.whatsHappening.firedProject"
                     values={{
                         user: <b>{userData.username}</b>,
-                        project: <a href={`/#${action.project.id}`}>{action.project.name}</a>
+                        project: <a href={`./#${action.project.id}`}>{action.project.name}</a>
                     }}
                 />
             );

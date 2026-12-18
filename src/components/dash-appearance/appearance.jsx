@@ -27,7 +27,7 @@ const initialParts = gradient => (gradient ? gradient.stops.map(stop => ({
         .map(char => char + char)
         .join('')}` : stop.color,
     p: parseFloat(stop.position)
-})) : [{c: '#855cd6', p: 0}, {c: '#ffab19', p: 100}]);
+})) : [{c: '#357e46', p: 0}, {c: '#a9de6b', p: 100}]);
 
 const makeGradient = ({custom, dir, parts}) => (custom ? {
     type: 'linear',
@@ -36,20 +36,21 @@ const makeGradient = ({custom, dir, parts}) => (custom ? {
 } : null);
 
 const frameName = frame => {
-    switch (frame) {
-    case frame.id === 'blocks':
+    if (!frame || !frame.id) return '';
+    switch (frame.id) {
+    case 'blocks':
         return (<FormattedMessage
             id="dash.appearance.blocks"
             defaultMessage="Blocks"
             description="Avatar frame"
         />);
-    case frame.id === 'dashy':
+    case 'dashy':
         return (<FormattedMessage
             id="dash.appearance.dashy"
             defaultMessage="Dashy"
             description="Avatar frame"
         />);
-    case frame.id === 'thorny-core':
+    case 'thorny-core':
         return (
             <FormattedMessage
                 id="dash.appearance.thorny"
@@ -57,7 +58,7 @@ const frameName = frame => {
                 description="Avatar frame"
             />
         );
-    case frame.id === 'costume-editor':
+    case 'costume-editor':
         return (
             <>
                 <FormattedMessage
@@ -71,17 +72,17 @@ const frameName = frame => {
                     description="Displayed under project title to credit creator"
                     id="tw.studioview.authorAttribution"
                     values={{
-                        author: <a
+                        author: frame.author ? <a
                             href={`user#${frame.author.id}`}
                             target="_blank"
                             rel="noreferrer"
-                        >{frame.author.username}</a>
+                        >{frame.author.username}</a> : 'JumpBlocks'
                     }}
                 />
                 {')'}
             </>
         );
-    case frame.id === 'googly-eyes':
+    case 'googly-eyes':
         return (
             <>
                 <FormattedMessage
@@ -95,17 +96,17 @@ const frameName = frame => {
                     description="Displayed under project title to credit creator"
                     id="tw.studioview.authorAttribution"
                     values={{
-                        author: <a
+                        author: frame.author ? <a
                             href={`user#${frame.author.id}`}
                             target="_blank"
                             rel="noreferrer"
-                        >{frame.author.username}</a>
+                        >{frame.author.username}</a> : 'JumpBlocks'
                     }}
                 />
                 {')'}
             </>
         );
-    case frame.id === 'card':
+    case 'card':
         return (
             <>
                 <FormattedMessage
@@ -119,11 +120,11 @@ const frameName = frame => {
                     description="Displayed under project title to credit creator"
                     id="tw.studioview.authorAttribution"
                     values={{
-                        author: <a
+                        author: frame.author ? <a
                             href={`user#${frame.author.id}`}
                             target="_blank"
                             rel="noreferrer"
-                        >{frame.author.username}</a>
+                        >{frame.author.username}</a> : 'JumpBlocks'
                     }}
                 />
                 {')'}

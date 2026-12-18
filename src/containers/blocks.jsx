@@ -4,7 +4,6 @@ import defaultsDeep from 'lodash.defaultsdeep';
 import makeToolboxXML from '../lib/make-toolbox-xml';
 import PropTypes from 'prop-types';
 import React from 'react';
-import {openComingSoon, isRussian} from '../components/jb-coming-soon/coming-soon.js';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
 import VMScratchBlocks from '../lib/blocks';
 import VM from 'scratch-vm';
@@ -263,16 +262,20 @@ class Blocks extends React.Component {
         toolboxWorkspace.registerButtonCallback('OPEN_EXTENSION_DOCS', block => {
             const docsURI = block.callbackData_;
             const url = new URL(docsURI);
-            if (url.hostname === 'dashblocks.org' || docsURI === 'https://docs.turbowarp.org/blocks') {
-                openComingSoon(isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation');
+            if (docsURI === 'https://docs.turbowarp.org/blocks') {
+                window.open('https://professionalarduino-max.github.io/docs/blocks', '_blank', 'noreferrer');
+                return;
+            }
+            if (url.hostname === 'dashblocks.org' && url.pathname.startsWith('/docs')) {
+                window.open(`https://professionalarduino-max.github.io${url.pathname}`, '_blank', 'noreferrer');
                 return;
             }
             if (url.protocol === 'http:' || url.protocol === 'https:') {
-                window.open(docsURI, '_blank');
+                window.open(docsURI, '_blank', 'noreferrer');
             }
         });
         toolboxWorkspace.registerButtonCallback('OPEN_RETURN_DOCS', () => {
-            openComingSoon(isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation');
+            window.open('https://professionalarduino-max.github.io/docs/return', '_blank', 'noreferrer');
         });
 
         // Store the xml of the toolbox that is actually rendered.

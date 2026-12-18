@@ -1,21 +1,21 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 
-const DocumentationLink = ({children}) => (
-    <a
-        href="#coming-soon"
-        // eslint-disable-next-line react/jsx-no-bind
-        onClick={e => {
-            e.preventDefault();
-            openComingSoon(
-                isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
-            );
-        }}
-    >
-        {children}
-    </a>
-);
+const DOCS_BASE = 'https://professionalarduino-max.github.io/docs';
+
+const DocumentationLink = ({slug, children}) => {
+    const cleanSlug = (slug || '').replace(/^\/+/, '');
+    const href = cleanSlug ? `${DOCS_BASE}/${cleanSlug}` : `${DOCS_BASE}/`;
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            {children}
+        </a>
+    );
+};
 DocumentationLink.propTypes = {
     slug: PropTypes.string,
     children: PropTypes.node

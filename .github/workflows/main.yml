@@ -1,6 +1,9 @@
-name: Publish JumpBlocks (scratch-gui)
+name: Publish JumpBlocks Beta (/scratch-gui/)
 
 on:
+  push:
+    branches:
+      - beta
   workflow_dispatch:
     inputs:
       update_deps:
@@ -49,10 +52,14 @@ jobs:
       - name: Build Dropyscript WASM
         uses: ./.github/actions/build-goboscript
 
-      - name: Build JumpBlocks
+      - name: Build JumpBlocks Beta
         env:
           ROOT: ${{ inputs.root_path || '/scratch-gui/' }}
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          JB_CHANNEL: "beta"
+          JB_COMMIT: ${{ github.sha }}
         run: |
+          export JB_BUILD_TIME="$(date -u +%Y-%m-%dT%H:%MZ)"
           npm run build
           touch build/.nojekyll
 

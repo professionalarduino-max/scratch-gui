@@ -242,7 +242,10 @@ module.exports = [
                 'process.env.ROOT': JSON.stringify(root),
                 'process.env.ROUTING_STYLE': JSON.stringify(process.env.ROUTING_STYLE || 'filehash'),
                 'process.env.OLD_COMPILER': false,
-                'process.env.DESKTOP': false
+                'process.env.DESKTOP': false,
+                'process.env.JB_CHANNEL': JSON.stringify(process.env.JB_CHANNEL || 'prod'),
+                'process.env.JB_COMMIT': JSON.stringify(process.env.JB_COMMIT || ''),
+                'process.env.JB_BUILD_TIME': JSON.stringify(process.env.JB_BUILD_TIME || '')
             }),
             new HtmlWebpackPlugin({
                 chunks: ['editor'],

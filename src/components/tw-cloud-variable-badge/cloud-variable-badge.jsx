@@ -1,5 +1,4 @@
 import React from 'react';
-import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 import PropTypes from 'prop-types';
 import {connect} from 'react-redux';
 import {FormattedMessage} from 'react-intl';
@@ -121,14 +120,9 @@ const CloudVariableBadge = props => {
             )}
     
             <a
-                href="#coming-soon"
-                // eslint-disable-next-line react/jsx-no-bind
-                onClick={e => {
-                    e.preventDefault();
-                    openComingSoon(
-                        isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
-                    );
-                }}
+                href="https://professionalarduino-max.github.io/docs/cloud-variables"
+                target="_blank"
+                rel="noopener noreferrer"
             >
                 <FormattedMessage
                     defaultMessage="Learn more about cloud variables."

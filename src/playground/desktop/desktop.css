@@ -18,19 +18,105 @@ a {
 
 .main section {
     max-width: 900px;
-    margin: auto;
-    margin-bottom: 30px;
+    margin: 0 auto 30px;
+    padding: 0 16px;
 }
 
 .header-container {
     color: white;
     background-color: $looks-secondary;
-    padding: 20px 0;
+    border-bottom: 4px solid #a9de6b;
+    padding: 24px 16px;
     text-align: center;
     margin-bottom: 30px;
 }
-.header-text {
 
+.header-text {
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #e9f6dc;
+    color: #1f4d28;
+    border: 1.5px solid #a9de6b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 2px solid #357e46;
+    background: #357e46;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #265c34;
+    transition: background-color 0.14s ease, transform 0.08s ease;
+}
+
+.primary-button:hover {
+    background: #2e703f;
+    text-decoration: none;
+}
+
+.primary-button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #265c34;
+}
+
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: 2px solid $looks-secondary;
+    background: $ui-secondary;
+    color: $page-foreground;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.secondary-button:hover {
+    background: $looks-light-transparent;
+    border-color: #469146;
+    text-decoration: none;
+}
+
+.info-card {
+    background: $ui-secondary;
+    border: 1.5px solid $ui-black-transparent;
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: left;
+    margin-top: 24px;
+}
+
+.info-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.info-card ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.6;
 }
 
 .download-list {
@@ -49,9 +135,11 @@ a {
 .download-button {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     padding: 0.75rem 1rem;
+    border-radius: 10px;
     background: $looks-secondary;
     color: white;
     border: 1px solid $looks-secondary;
     font-weight: 600;
     font-size: 0.85rem;
+    cursor: pointer;
 }

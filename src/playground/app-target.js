@@ -1,5 +1,7 @@
 import ReactDOM from 'react-dom';
 import {setAppElement} from 'react-modal';
+import initBetaConsole from '../lib/jb-beta-console.js';
+import initQuickJump from '../lib/jb-quick-jump.js';
 
 const appTarget = document.getElementById('app');
 
@@ -9,6 +11,13 @@ while (appTarget.firstChild) {
 }
 
 setAppElement(appTarget);
+
+try {
+    initBetaConsole();
+    initQuickJump();
+} catch (e) {
+    // non-fatal
+}
 
 const render = children => {
     ReactDOM.render(children, appTarget);

@@ -54,7 +54,7 @@ import {loadServiceWorker} from './load-service-worker';
 import runAddons from '../addons/entry';
 import InvalidEmbed from '../components/tw-invalid-embed/invalid-embed.jsx';
 import {APP_NAME} from '../lib/brand.js';
-import {comingSoonHandler, isRussian} from '../components/jb-coming-soon/coming-soon.js';
+import {isRussian} from '../components/jb-coming-soon/coming-soon.js';
 import {Tab, Tabs, TabList, TabPanel} from 'react-tabs';
 import * as tabStyles from 'react-tabs/style/react-tabs.css';
 import TWRenderRecoloredImage from '../lib/tw-recolor/render.jsx';
@@ -293,51 +293,37 @@ const Footer = () => (
                     </a>
                 </div>
                 <div className={styles.footerSection}>
-                    <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            'JumpBlocks Desktop',
-                            isRussian() ?
-                                'Отдельное приложение для ПК пока разрабатывается. Пока можно пользоваться JumpBlocks в браузере!' :
-                                'The desktop app is currently in development. You can use JumpBlocks right in your browser for now!'
-                        )(e)}
-                    >
+                    <a href={`${process.env.ROOT || './'}desktop`}>
                         {/* Do not translate */}
                         {'JumpBlocks Desktop'}
                     </a>
                     <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            'JumpBlocks Packager',
-                            isRussian() ?
-                                'Упаковщик проектов JumpBlocks Packager пока разрабатывается и скоро появится!' :
-                                'JumpBlocks Packager is currently in development and coming soon!'
-                        )(e)}
+                        href="https://professionalarduino-max.github.io/packager/"
+                        target="_blank"
+                        rel="noreferrer"
                     >
                         {/* Do not translate */}
                         {'JumpBlocks Packager'}
                     </a>
                     <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            'JumpBlocks Unpackager',
-                            isRussian() ?
-                                'Распаковщик проектов JumpBlocks Unpackager пока разрабатывается и скоро появится!' :
-                                'JumpBlocks Unpackager is currently in development and coming soon!'
-                        )(e)}
+                        href="https://professionalarduino-max.github.io/unpackager/"
+                        target="_blank"
+                        rel="noreferrer"
                     >
                         {/* Do not translate */}
                         {'JumpBlocks Unpackager'}
                     </a>
                     <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            isRussian() ? 'Встраивание' : 'Embedding'
-                        )(e)}
+                        href="https://professionalarduino-max.github.io/extensions/"
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        {isRussian() ? 'Галерея расширений' : 'Extensions Gallery'}
+                    </a>
+                    <a
+                        href="https://professionalarduino-max.github.io/docs/embedding"
+                        target="_blank"
+                        rel="noreferrer"
                     >
                         <FormattedMessage
                             defaultMessage="Embedding"
@@ -346,11 +332,9 @@ const Footer = () => (
                         />
                     </a>
                     <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            isRussian() ? 'Параметры URL' : 'URL Parameters'
-                        )(e)}
+                        href="https://professionalarduino-max.github.io/docs/url-parameters"
+                        target="_blank"
+                        rel="noreferrer"
                     >
                         <FormattedMessage
                             defaultMessage="URL Parameters"
@@ -359,11 +343,9 @@ const Footer = () => (
                         />
                     </a>
                     <a
-                        href="#coming-soon"
-                        // eslint-disable-next-line react/jsx-no-bind
-                        onClick={e => comingSoonHandler(
-                            isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
-                        )(e)}
+                        href="https://professionalarduino-max.github.io/docs/"
+                        target="_blank"
+                        rel="noreferrer"
                     >
                         <FormattedMessage
                             defaultMessage="Documentation"
@@ -474,7 +456,7 @@ const WhatsHappening = ({intl}) => {
                     id="dash.home.whatsHappening.sharedProject"
                     values={{
                         user: <a href={`user#${action.author.id}`}>{action.author.username}</a>,
-                        project: <a href={`/#${action.project.id}`}>{action.project.name}</a>
+                        project: <a href={`./#${action.project.id}`}>{action.project.name}</a>
                     }}
                 />
             );
@@ -486,7 +468,7 @@ const WhatsHappening = ({intl}) => {
                     id="dash.home.whatsHappening.firedProject"
                     values={{
                         user: <a href={`user#${action.author.id}`}>{action.author.username}</a>,
-                        project: <a href={`/#${action.project.id}`}>{action.project.name}</a>
+                        project: <a href={`./#${action.project.id}`}>{action.project.name}</a>
                     }}
                 />
             );
@@ -1287,7 +1269,7 @@ class Interface extends React.PureComponent {
                                                     </a>
                                                 ),
                                                 project: (
-                                                    <a href={`/#${this.state.parentProjectMetadata.id}`}>
+                                                    <a href={`./#${this.state.parentProjectMetadata.id}`}>
                                                         {this.state.parentProjectMetadata.name}
                                                     </a>
                                                 )
@@ -1496,11 +1478,9 @@ class Interface extends React.PureComponent {
                                                             values={{
                                                                 link: (
                                                                     <a
-                                                                        href="#coming-soon"
-                                                                        // eslint-disable-next-line react/jsx-no-bind
-                                                                        onClick={e => comingSoonHandler(
-                                                                            isRussian() ? 'Документация JumpBlocks' : 'JumpBlocks Documentation'
-                                                                        )(e)}
+                                                                        href="https://professionalarduino-max.github.io/docs/unshared-projects"
+                                                                        target="_blank"
+                                                                        rel="noreferrer"
                                                                     >
                                                                         {'JumpBlocks Docs'}
                                                                     </a>

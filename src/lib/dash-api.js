@@ -146,7 +146,12 @@ const getSession = async (userId, password, verificationCode, captchaToken) => {
                 ...(captchaToken ? {captchaToken} : {})
             })
         });
-        const data = await res.json();
+        let data = null;
+        try {
+            data = await res.json();
+        } catch (e) {
+            return {error: `Server error (${res.status})`};
+        }
 
         if (data?.error) {
             return {error: data.error};

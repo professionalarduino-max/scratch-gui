@@ -328,8 +328,8 @@
 }
 
 .pill-green {
-    background: rgba(70, 145, 70, 0.16);
-    color: #2e703f;
+    background: rgba(70, 145, 70, 0.22);
+    color: var(--jb-pill-green-fg, #1f4d28);
 }
 
 .pill-lime {
@@ -338,13 +338,13 @@
 }
 
 .pill-red {
-    background: rgba(217, 45, 32, 0.16);
-    color: #b42318;
+    background: rgba(217, 45, 32, 0.22);
+    color: var(--jb-pill-red-fg, #b42318);
 }
 
 .pill-amber {
-    background: rgba(217, 119, 6, 0.18);
-    color: #9a5205;
+    background: rgba(217, 119, 6, 0.24);
+    color: var(--jb-pill-amber-fg, #9a5205);
 }
 
 .pill-gray {
@@ -378,7 +378,7 @@
 }
 
 .link {
-    color: #357e46;
+    color: var(--jb-link-accent, #265c34);
     font-weight: 700;
     text-decoration: none;
 }

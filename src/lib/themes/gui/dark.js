@@ -38,6 +38,10 @@ const guiColors = {
     'project-title-hover': '#ffffff3f',
 
     'link-color': '#44aaff',
+    'jb-link-accent': '#a9de6b',
+    'jb-pill-green-fg': '#a9de6b',
+    'jb-pill-red-fg': '#fda29b',
+    'jb-pill-amber-fg': '#fcd34d',
 
     'filter-icon-black': 'invert(100%)',
     'filter-icon-gray': 'grayscale(100%) brightness(1.7)',

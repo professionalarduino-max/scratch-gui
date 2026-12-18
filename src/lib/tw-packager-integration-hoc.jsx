@@ -3,9 +3,9 @@ import {connect} from 'react-redux';
 import PropTypes from 'prop-types';
 import log from './log';
 import {getIsShowingProject} from '../reducers/project-state';
-import {openComingSoon, isRussian} from '../components/jb-coming-soon/coming-soon.js';
 
 const PACKAGER_ORIGIN = 'https://professionalarduino-max.github.io';
+const PACKAGER_URL = 'https://professionalarduino-max.github.io/packager/';
 
 const PackagerIntegrationHOC = function (WrappedComponent) {
     class PackagerIntegrationComponent extends React.Component {
@@ -22,16 +22,12 @@ const PackagerIntegrationHOC = function (WrappedComponent) {
         }
         handleClickPackager () {
             if (this.props.canOpenPackager) {
-                openComingSoon(
-                    'JumpBlocks Packager',
-                    isRussian() ?
-                        'Упаковщик проектов JumpBlocks Packager пока разрабатывается и скоро появится!' :
-                        'JumpBlocks Packager is currently in development and coming soon!'
-                );
+                const origin = encodeURIComponent(window.location.origin);
+                window.open(`${PACKAGER_URL}?import_from=${origin}`, '_blank');
             }
         }
         handleMessage (e) {
-            if (e.origin !== PACKAGER_ORIGIN) {
+            if (e.origin !== PACKAGER_ORIGIN && e.origin !== window.location.origin) {
                 return;
             }
 
@@ -39,7 +35,7 @@ const PackagerIntegrationHOC = function (WrappedComponent) {
                 return;
             }
 
-            const packagerData = e.data.p4;
+            const packagerData = e.data && e.data.p4;
             if (!packagerData) return;
 
             if (packagerData.type !== 'ready-for-import') {

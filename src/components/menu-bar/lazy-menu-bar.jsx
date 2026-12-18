@@ -17,6 +17,9 @@ import SettingsMenu from './lazy-settings-menu.jsx';
 import AccountNav from '../../containers/account-nav.jsx';
 
 import TWNews from './tw-news.jsx';
+import {isBetaBuild, getBuildInfo} from '../../lib/jb-beta-console.js';
+import {openQuickJump} from '../../lib/jb-quick-jump.js';
+import {openComingSoon, isRussian} from '../jb-coming-soon/coming-soon.js';
 import {isNewYearMode} from '../../components/dash-new-year-mode/new-year-mode.jsx';
 
 import {setSession} from '../../reducers/dash';
@@ -184,17 +187,35 @@ class LazyMenuBar extends React.Component {
                     </div>
                 </div>
                 <div className={styles.mainMenu}>
-                    <a
-                        href="/"
-                        rel="noreferrer"
-                        target="_blank"
-                    >
-                        <img
-                            className={styles.dashLogo}
-                            src={isNewYearMode() ? dashNewYearLogo : dashLogo}
-                            draggable={false}
-                        />
-                    </a>
+                    <div className={styles.dashLogoWrap}>
+                        <a href={process.env.ROOT || './'}>
+                            <img
+                                className={styles.dashLogo}
+                                src={isNewYearMode() ? dashNewYearLogo : dashLogo}
+                                draggable={false}
+                            />
+                        </a>
+                        {isBetaBuild() && (
+                            <button
+                                type="button"
+                                className={styles.jbBetaBadge}
+                                onClick={() => {
+                                    const info = getBuildInfo();
+                                    const ru = isRussian();
+                                    openComingSoon(
+                                        'JumpBlocks BETA',
+                                        ru ?
+                                            `Канал: beta (${info.shortCommit}${info.buildTime ? `, ${info.buildTime}` : ''})\n\nЧтобы принять бету в продакшн, открой консоль (F12) и введи:\nacceptBeta()\n\nСправка: jumpBeta.help()` :
+                                            `Channel: beta (${info.shortCommit}${info.buildTime ? `, ${info.buildTime}` : ''})\n\nTo promote beta to production, open DevTools console (F12) and run:\nacceptBeta()\n\nHelp: jumpBeta.help()`,
+                                        'BETA'
+                                    );
+                                }}
+                                title="JumpBlocks Beta"
+                            >
+                                {'BETA'}
+                            </button>
+                        )}
+                    </div>
 
                     <Divider className={styles.divider} />
                     
@@ -254,6 +275,15 @@ class LazyMenuBar extends React.Component {
                             />
                         </button>
                     </form>
+                    <button
+                        type="button"
+                        className={styles.jbQuickJumpBtn}
+                        onClick={openQuickJump}
+                        title="Quick Jump (Ctrl+K)"
+                        aria-label="Quick Jump"
+                    >
+                        {'Ctrl+K'}
+                    </button>
                 </div>
                 <div className={styles.accountInfoGroup}>
                     {this.props.sessionExists && this.props.session?.username ? (
@@ -352,7 +382,7 @@ class LazyMenuBar extends React.Component {
                 <React.Fragment>
                     {menuBar}
                     {/* !process.env.OLD_COMPILER && (<TWNews item='dash:news1' id='new-compiler' />) */}
-                    {window.location.href.startsWith('https://professionalarduino-max.github.io/scratch-gui') && (<TWNews
+                    {isBetaBuild() && (<TWNews
                         item="jb:news-dev"
                         id="dev-version"
                     />)}

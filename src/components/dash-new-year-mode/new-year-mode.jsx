@@ -2,19 +2,22 @@ import React, {useState, useEffect} from 'react';
 import * as styles from './new-year-mode.css';
 
 const isNewYearMode = () => {
-    const now = new Date();
-    if (localStorage.getItem('dash-new-year-mode') === 'false') return false;
-    if (!localStorage.getItem('dash-new-year-mode')) {
+    try {
+        const stored = localStorage.getItem('dash-new-year-mode');
+        if (stored === 'false') return false;
+        if (stored === 'true') return true;
+        const now = new Date();
         if (
-            (
-                now.getMonth() === 11 &&
-                now.getDate() >= 1
-            ) || (now.getMonth() === 0 && now.getDate() <= 10)
+            (now.getMonth() === 11 && now.getDate() >= 1) ||
+            (now.getMonth() === 0 && now.getDate() <= 10)
         ) {
-            localStorage.setItem('dash-new-year-mode', true);
+            localStorage.setItem('dash-new-year-mode', 'true');
+            return true;
         }
+        return false;
+    } catch (e) {
+        return false;
     }
-    return localStorage.getItem('dash-new-year-mode');
 };
 
 const NewYearMode = () => {

@@ -28,7 +28,6 @@ const ensureStyles = () => {
     justify-content: center;
     padding: 16px;
     background: rgba(8, 37, 21, 0.55);
-    backdrop-filter: blur(2px);
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     animation: jbCsFade 0.14s ease-out;
 }
@@ -39,7 +38,7 @@ const ensureStyles = () => {
     overflow: hidden;
     background: var(--ui-modal-background, #ffffff);
     color: var(--ui-modal-foreground, #2b3440);
-    border: 3px solid rgba(255, 255, 255, 0.25);
+    border: 2px solid var(--ui-black-transparent, rgba(255, 255, 255, 0.25));
     box-shadow: 0 18px 48px rgba(8, 37, 21, 0.35);
     animation: jbCsPop 0.16s ease-out;
 }
@@ -49,6 +48,7 @@ const ensureStyles = () => {
     justify-content: space-between;
     padding: 12px 16px;
     background: #357e46;
+    border-bottom: 3px solid #a9de6b;
     color: #ffffff;
     font-weight: 700;
     font-size: 15px;
@@ -89,7 +89,7 @@ const ensureStyles = () => {
     padding: 4px 12px;
     border-radius: 999px;
     background: #e9f6dc;
-    color: #265c34;
+    color: #1f4d28;
     border: 1.5px solid #a9de6b;
     font-size: 12px;
     font-weight: 700;
@@ -107,6 +107,7 @@ const ensureStyles = () => {
     font-size: 14px;
     line-height: 1.5;
     opacity: 0.85;
+    white-space: pre-line;
 }
 .jb-cs-ok {
     padding: 10px 28px;
@@ -139,17 +140,24 @@ const ensureStyles = () => {
     document.head.appendChild(style);
 };
 
+let activeCleanup = null;
+
 const closeComingSoon = () => {
+    if (activeCleanup) {
+        activeCleanup();
+        return;
+    }
     const existing = document.getElementById(BACKDROP_ID);
     if (existing) existing.remove();
 };
 
-const openComingSoon = (title, description) => {
+const openComingSoon = (title, description, badgeText) => {
     if (typeof document === 'undefined') return;
     ensureStyles();
     closeComingSoon();
 
     const ru = isRussian();
+    const prevFocus = document.activeElement;
     const resolvedTitle = title || (ru ? 'Раздел в разработке' : 'Coming Soon');
     const resolvedDesc = description || (
         ru ?
@@ -172,7 +180,7 @@ const openComingSoon = (title, description) => {
     headerLeft.className = 'jb-cs-header-left';
 
     const icon = document.createElement('img');
-    const root = (typeof process !== 'undefined' && process.env && process.env.ROOT) ? process.env.ROOT : './';
+    const root = process.env.ROOT || './';
     icon.src = `${root}images/emojis/jump.png`;
     icon.alt = 'JumpBlocks';
     icon.draggable = false;
@@ -200,7 +208,7 @@ const openComingSoon = (title, description) => {
 
     const badge = document.createElement('div');
     badge.className = 'jb-cs-badge';
-    badge.textContent = ru ? 'В разработке' : 'In development';
+    badge.textContent = badgeText || (ru ? 'В разработке' : 'In development');
 
     const h2 = document.createElement('h2');
     h2.className = 'jb-cs-title';
@@ -229,8 +237,13 @@ const openComingSoon = (title, description) => {
     };
     const cleanup = () => {
         window.removeEventListener('keydown', onKeyDown);
-        closeComingSoon();
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        activeCleanup = null;
+        if (prevFocus && typeof prevFocus.focus === 'function') {
+            try { prevFocus.focus(); } catch (e) {}
+        }
     };
+    activeCleanup = cleanup;
 
     backdrop.addEventListener('click', e => {
         if (e.target === backdrop) cleanup();

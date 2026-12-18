@@ -67,15 +67,57 @@
     opacity: 0;
 }
 .dash-logo {
-    transition: height 0.3s ease;
+    transition: transform 0.16s ease;
     height: 2.25rem;
     color: inherit;
+    cursor: pointer;
+    display: block;
 }
 .dash-logo:hover {
-    height: 2.40rem;
+    transform: scale(1.06);
 }
-.dash-logo:clickable {
+.dash-logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+.jb-beta-badge {
+    border: 1.5px solid #082515;
+    background: #a9de6b;
+    color: #082515;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.12rem 0.4rem;
+    border-radius: 999px;
     cursor: pointer;
+    line-height: 1.1;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.jb-beta-badge:hover {
+    background: #c0eb8d;
+    transform: translateY(-1px);
+}
+.jb-quick-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 1.85rem;
+    padding: 0 0.5rem;
+    margin-left: 0.25rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease;
+}
+.jb-quick-jump-btn:hover {
+    background: rgba(255, 255, 255, 0.26);
 }
 
 /* Styles for search panel from Scratch */

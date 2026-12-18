@@ -35,6 +35,7 @@ import ChangeUsername from '../../containers/tw-change-username.jsx';
 import CloudVariablesToggler from '../../containers/tw-cloud-toggler.jsx';
 import TWSaveStatus from './tw-save-status.jsx';
 import TWNews from './tw-news.jsx';
+import {isBetaBuild, getBuildInfo} from '../../lib/jb-beta-console.js';
 import {isNewYearMode} from '../../components/dash-new-year-mode/new-year-mode.jsx';
 import getSession, {requestDashApi} from '../../lib/dash-api.js';
 
@@ -713,17 +714,36 @@ class MenuBar extends React.Component {
                 )}
                 <div className={styles.mainMenu}>
                     {this.props.isPlayerOnly && (
-                        <a
-                            href="/"
-                            rel="noreferrer"
-                            target="_blank"
-                        >
-                            <img
-                                className={styles.dashLogo}
-                                src={isNewYearMode() ? dashNewYearLogo : dashLogo}
-                                draggable={false}
-                            />
-                        </a>
+                        <div className={styles.dashLogoWrap}>
+                            <a href={process.env.ROOT || './'}>
+                                <img
+                                    className={styles.dashLogo}
+                                    src={isNewYearMode() ? dashNewYearLogo : dashLogo}
+                                    draggable={false}
+                                />
+                            </a>
+                            {isBetaBuild() && (
+                                <button
+                                    type="button"
+                                    className={styles.jbBetaBadge}
+                                    // eslint-disable-next-line react/jsx-no-bind
+                                    onClick={() => {
+                                        const info = getBuildInfo();
+                                        const ru = isRussian();
+                                        openComingSoon(
+                                            'JumpBlocks BETA',
+                                            ru ?
+                                                `Канал: beta (${info.shortCommit}${info.buildTime ? `, ${info.buildTime}` : ''})\n\nЧтобы принять бету в продакшн, открой консоль (F12) и введи:\nacceptBeta()\n\nСправка: jumpBeta.help()` :
+                                                `Channel: beta (${info.shortCommit}${info.buildTime ? `, ${info.buildTime}` : ''})\n\nTo promote beta to production, open DevTools console (F12) and run:\nacceptBeta()\n\nHelp: jumpBeta.help()`,
+                                            'BETA'
+                                        );
+                                    }}
+                                    title="JumpBlocks Beta"
+                                >
+                                    {'BETA'}
+                                </button>
+                            )}
+                        </div>
                     )}
                     {this.props.isPlayerOnly && <Divider className={styles.divider} />}
                     {this.props.isPlayerOnly && (
@@ -984,12 +1004,7 @@ class MenuBar extends React.Component {
                                                 // eslint-disable-next-line react/jsx-no-bind
                                                 onClick={() => {
                                                     this.props.onRequestCloseFile();
-                                                    openComingSoon(
-                                                        'JumpBlocks Unpackager',
-                                                        isRussian() ?
-                                                            'Распаковщик проектов JumpBlocks Unpackager пока разрабатывается и скоро появится!' :
-                                                            'JumpBlocks Unpackager is currently in development and coming soon!'
-                                                    );
+                                                    window.open('https://professionalarduino-max.github.io/unpackager/', '_blank', 'noreferrer');
                                                 }}
                                             >
                                                 <FormattedMessage
@@ -1472,7 +1487,7 @@ class MenuBar extends React.Component {
                     />
                 )}
                 {/* !process.env.OLD_COMPILER && (<TWNews item='dash:news1' id='new-compiler' />) */}
-                {window.location.href.startsWith('https://professionalarduino-max.github.io/scratch-gui') && (<TWNews
+                {isBetaBuild() && (<TWNews
                     item="jb:news-dev"
                     id="dev-version"
                 />)}

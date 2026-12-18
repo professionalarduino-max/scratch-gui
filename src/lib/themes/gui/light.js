@@ -80,6 +80,10 @@ const guiColors = {
     'project-title-hover': '#ffffff7f',
 
     'link-color': '#2255dd',
+    'jb-link-accent': '#265c34',
+    'jb-pill-green-fg': '#1f4d28',
+    'jb-pill-red-fg': '#b42318',
+    'jb-pill-amber-fg': '#9a5205',
 
     'filter-icon-black': 'none',
     'filter-icon-gray': 'grayscale(100%)',

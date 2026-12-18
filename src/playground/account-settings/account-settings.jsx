@@ -4,7 +4,7 @@ import bindAll from 'lodash.bindall';
 import {connect} from 'react-redux';
 import {FormattedMessage, defineMessages, injectIntl, intlShape} from 'react-intl';
 import AppStateHOC from '../../lib/app-state-hoc.jsx';
-import getSession, {requestDashApi} from '../../lib/dash-api.js';
+import getSession, {requestDashApi, clearTokens} from '../../lib/dash-api.js';
 import render from '../app-target.js';
 
 import Input from '../../components/forms/input.jsx';
@@ -73,6 +73,7 @@ class AccountSettings extends React.Component {
             const session = await getSession();
             if (!session || !session.username) {
                 window.location.href = './login';
+                return;
             }
         } catch (error) {
             window.location.href = './login';
@@ -91,6 +92,7 @@ class AccountSettings extends React.Component {
             const session = await getSession();
             if (!session || !session.username) {
                 window.location.href = './login';
+                return;
             }
             if (this.state.newPassword !== this.state.confirmPassword) {
                 throw new Error(this.props.intl.formatMessage(messages.passwordsDontMatch));
@@ -104,10 +106,16 @@ class AccountSettings extends React.Component {
                 }),
                 credentials: 'include'
             });
-            const data = await response.json();
-            if (!data.ok) {
+            let data = null;
+            try {
+                data = await response.json();
+            } catch (_) {
                 throw new Error(this.props.intl.formatMessage(messages.failedToChangePassword));
             }
+            if (!response.ok || !data?.ok) {
+                throw new Error(data?.error || this.props.intl.formatMessage(messages.failedToChangePassword));
+            }
+            clearTokens();
             // eslint-disable-next-line no-alert
             alert(this.props.intl.formatMessage(messages.passwordChangedSuccessfully));
             window.location.href = './login';

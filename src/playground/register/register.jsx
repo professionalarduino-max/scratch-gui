@@ -99,7 +99,8 @@ class Register extends React.Component {
                 this.setState({requiresVerification: true});
                 return;
             }
-            const result = await response.json();
+            let result = null;
+            try { result = await response.json(); } catch (_) { throw new Error(`Server error (${response.status})`); }
             if (!result.ok) {
                 throw new Error(result.error || this.props.intl.formatMessage(messages.failedToSignUp));
             }

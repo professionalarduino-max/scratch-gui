@@ -59,10 +59,12 @@ import jumpApiIcon from './jump/jump-api.svg';
 import jumpApiInsetIcon from './jump/jump-api-small.svg';
 
 const jumpExtUrl = file => {
-    if (typeof window !== 'undefined' && window.location && window.location.hostname === 'localhost') {
-        return `${window.location.origin}/jump-extensions/${file}`;
+    const rawRoot = process.env.ROOT || '/';
+    const root = rawRoot.endsWith('/') ? rawRoot : `${rawRoot}/`;
+    if (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null') {
+        return `${window.location.origin}${root.startsWith('/') ? root : '/' + root}jump-extensions/${file}`;
     }
-    return `https://professionalarduino-max.github.io/jump-extensions/${file}`;
+    return `https://professionalarduino-max.github.io${root.startsWith('/') ? root : '/' + root}jump-extensions/${file}`;
 };
 import {APP_NAME} from '../../brand';
 

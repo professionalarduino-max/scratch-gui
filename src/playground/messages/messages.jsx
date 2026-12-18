@@ -148,7 +148,7 @@ const Messages = props => {
                         id="dash.messages.fired"
                         values={{
                             user: <a href={`user#${message.user.username}`}>{message.user.username}</a>,
-                            project: <a href={`/#${message.id}`}>{message.name}</a>
+                            project: <a href={`./#${message.id}`}>{message.name}</a>
                         }}
                     />
                 </>
@@ -218,10 +218,10 @@ const Messages = props => {
                         id="dash.messages.projectForked"
                         values={{
                             user: <a href={`user#${message.user.username}`}>{message.user.username}</a>,
-                            project: <a href={`/#${message.project.id}`}>{message.project.name}</a>,
+                            project: <a href={`./#${message.project.id}`}>{message.project.name}</a>,
                             checkItOut: (
                                 <>
-                                    <a href={`/#${message.fork.id}`}>
+                                    <a href={`./#${message.fork.id}`}>
                                         <FormattedMessage
                                             defaultMessage="check it out"
                                             description="Link to project's fork"
@@ -247,7 +247,7 @@ const Messages = props => {
                         description="Displayed when user's project is featured"
                         id="dash.messages.featured"
                         values={{
-                            project: <a href={`/#${message.id}`}>{message.name}</a>
+                            project: <a href={`./#${message.id}`}>{message.name}</a>
                         }}
                     />
                 </>
